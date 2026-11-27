@@ -487,8 +487,7 @@ export const siteConfig = {
       {
         name: "Grace Nyaboke",
         role: "Co-founder",
-        // Expected path: public/team/grace-nyaboke.jpg (4:3 aspect ratio)
-        image: "",
+        image: "/team/grace.png",
         title: "Software Developer and Frontend Lead",
         companyRole: "Frontend development and design",
         skills: ["Frontend Development", "Design", "Software Development", "Frontend Leadership"],
