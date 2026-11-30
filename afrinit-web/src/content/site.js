@@ -312,9 +312,9 @@ export const siteConfig = {
       route: "solutions",
     },
     {
-      id: "social-management",
+      id: "social-media-management",
       number: "03",
-      title: "Social Management",
+      title: "Social Media Management",
       badge: "Brand Presence",
       icon: "social",
       description:
