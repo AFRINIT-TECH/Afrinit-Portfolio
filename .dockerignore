@@ -1,0 +1,14 @@
+.git
+.idea
+.vscode
+afrinit-web/node_modules
+afrinit-web/dist
+afrinit-web/.next
+Backend/uploads
+uploads
+**/.env
+**/.env.*
+!**/.env.example
+*.log
+README.md
+setup_db.sh
