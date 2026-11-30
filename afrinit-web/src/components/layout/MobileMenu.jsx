@@ -220,17 +220,16 @@ export const MobileMenu = ({ currentPage, onNavigate }) => {
                 }`}
               >
                 Request Quote
-              </button>
+              </SpiderButton>
               <button
                 onClick={() => {
                   onNavigate(siteConfig.navigation.cta.page || "partners");
                   closeMenu();
                 }}
-                className="min-h-[46px] w-full px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-wider shadow-md"
-                contentClassName="gap-1"
+                className="min-h-[46px] w-full px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-wider shadow-md rounded-full bg-[#6d001a] text-white hover:bg-white hover:text-black transition-colors"
               >
                 Partner with us <span aria-hidden="true">→</span>
-              </SpiderButton>
+              </button>
 
               <div className="text-center text-[11px] text-[#525252]">
                 {siteConfig.contact.email ? (

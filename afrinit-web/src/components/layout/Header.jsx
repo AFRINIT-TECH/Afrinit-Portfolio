@@ -169,13 +169,13 @@ export const Header = ({ currentPage, onNavigate }) => {
             }`}
           >
             Request Quote
-          </button>
+          </SpiderButton>
           <button
             onClick={() => {
               closeDropdown();
               onNavigate(siteConfig.navigation.cta.page || "partners");
             }}
-            className="m-0 hidden px-5 py-2.5 text-sm font-semibold shadow-sm sm:inline-flex"
+            className="m-0 hidden px-5 py-2.5 text-sm font-semibold shadow-sm sm:inline-flex rounded-full bg-[#6d001a] text-white hover:bg-black transition-colors cursor-pointer"
           >
             {siteConfig.navigation.cta.label}
             <span className="transition-transform duration-300 group-hover:translate-x-1">
@@ -194,7 +194,7 @@ export const Header = ({ currentPage, onNavigate }) => {
                 />
               </svg>
             </span>
-          </SpiderButton>
+          </button>
           <MobileMenu currentPage={currentPage} onNavigate={onNavigate} />
         </div>
       </div>
