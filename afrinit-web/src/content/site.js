@@ -288,6 +288,119 @@ export const siteConfig = {
     ],
   },
 
+  services: [
+    {
+      id: "web-application",
+      number: "01",
+      title: "Web Application",
+      badge: "Full-Stack Web",
+      icon: "code",
+      description:
+        "High-performance, scalable web portals, SaaS platforms, and enterprise dashboards built with modern frontend and backend architectures.",
+      tags: ["React & Next.js", "Node.js & Go", "REST & GraphQL APIs", "Custom Dashboards", "Progressive Web Apps"],
+      route: "solutions",
+    },
+    {
+      id: "mobile-application",
+      number: "02",
+      title: "Mobile Application",
+      badge: "iOS & Android",
+      icon: "mobile",
+      description:
+        "Native and cross-platform mobile apps delivering fluid user experiences, offline capabilities, and high-security mobile architectures.",
+      tags: ["React Native", "Flutter", "iOS & Android", "Offline Sync", "Push Notifications"],
+      route: "solutions",
+    },
+    {
+      id: "social-management",
+      number: "03",
+      title: "Social Management",
+      badge: "Brand Presence",
+      icon: "social",
+      description:
+        "Strategic content creation, active community engagement, campaign scheduling, and performance analytics to build brand loyalty.",
+      tags: ["Content Strategy", "Community Growth", "Campaign Scheduling", "Social Analytics", "Audience Engagement"],
+      route: "contact",
+    },
+    {
+      id: "ui-ux-design",
+      number: "04",
+      title: "UI/UX Design",
+      badge: "Product Design",
+      icon: "design",
+      description:
+        "Human-centered user interface design, interactive Figma prototypes, design systems, and usability workflows that convert.",
+      tags: ["Figma Prototyping", "User Research", "Design Systems", "Wireframing", "Usability Testing"],
+      route: "solutions",
+    },
+    {
+      id: "branding-graphic-design",
+      number: "05",
+      title: "Branding & Graphic Design",
+      badge: "Visual Identity",
+      icon: "palette",
+      description:
+        "Memorable visual identities, brand guidelines, logo systems, typography, and cohesive marketing collateral across media.",
+      tags: ["Logo Systems", "Visual Identity", "Style Guides", "Marketing Collateral", "Typography"],
+      route: "contact",
+    },
+    {
+      id: "digital-marketing-seo",
+      number: "06",
+      title: "Digital Marketing and SEO",
+      badge: "Search & Growth",
+      icon: "marketing",
+      description:
+        "Technical search engine optimization, keyword targeting, conversion rate optimization, and organic visibility strategies.",
+      tags: ["Technical SEO", "Keyword Strategy", "Content Marketing", "Conversion (CRO)", "Search Analytics"],
+      route: "solutions",
+    },
+    {
+      id: "cloud-hosting-domain",
+      number: "07",
+      title: "Cloud Hosting and Domain",
+      badge: "Cloud & DevOps",
+      icon: "cloud",
+      description:
+        "Reliable cloud deployment, domain provisioning, SSL certification, DNS configuration, and automated CI/CD infrastructure.",
+      tags: ["AWS & Cloud Setup", "Domain & DNS", "SSL Certificates", "Docker CI/CD", "High Availability"],
+      route: "solutions",
+    },
+    {
+      id: "cybersecurity",
+      number: "08",
+      title: "Cybersecurity",
+      badge: "Security & Audits",
+      icon: "shield",
+      description:
+        "Proactive vulnerability audits, data protection, access governance, threat mitigation, and code security safeguarding.",
+      tags: ["Security Audits", "Data Encryption", "Access Governance", "Vulnerability Scans", "Compliance"],
+      route: "solutions",
+    },
+    {
+      id: "it-support-maintanance",
+      number: "09",
+      title: "IT Support & Maintanance",
+      badge: "24/7 Operations",
+      icon: "support",
+      description:
+        "Continuous monitoring, rapid bug fixing, regular software patching, disaster backups, and guaranteed SLA response times.",
+      tags: ["24/7 Monitoring", "Software Patching", "Rapid Bug Fixes", "Backups & Recovery", "SLA Support"],
+      route: "solutions",
+    },
+    {
+      id: "data-analysis",
+      number: "10",
+      title: "Data & Analysis",
+      badge: "Business Intelligence",
+      icon: "chart",
+      description:
+        "Automated ETL pipelines, data modeling, custom executive dashboards, and actionable quantitative business intelligence.",
+      tags: ["Business Intelligence", "Analytics Dashboards", "ETL Pipelines", "Data Modeling", "Reporting Engines"],
+      route: "solutions",
+    },
+  ],
+
   capabilities: {
     title: "Our Disciplines & Capabilities",
     subtitle: "Services & Capabilities",
