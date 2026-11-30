@@ -30,6 +30,7 @@ type Config struct {
 
 	// Static assets / Image upload storage
 	UploadDir             string
+	StaticDir             string
 	PublicURL             string
 	FrontendOrigin        string
 	SessionCookieSecure   bool
@@ -80,6 +81,7 @@ func Load() (*Config, error) {
 		DBConnMaxLifetime:     getEnvAsDuration("DB_CONN_MAX_LIFETIME", 15*time.Minute),
 		DBConnMaxIdleTime:     getEnvAsDuration("DB_CONN_MAX_IDLE_TIME", 5*time.Minute),
 		UploadDir:             getEnv("UPLOAD_DIR", "./uploads"),
+		StaticDir:             getEnv("STATIC_DIR", ""),
 		PublicURL:             publicURL,
 		FrontendOrigin:        getEnv("FRONTEND_ORIGIN", "http://localhost:5173"),
 		SessionCookieSecure:   sessionCookieSecure,
