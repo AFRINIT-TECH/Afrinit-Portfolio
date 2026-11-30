@@ -2,6 +2,8 @@ package main
 
 import (
 	"log"
+	"path/filepath"
+	"strings"
 
 	"portfolio-Backend/auth"
 	"portfolio-Backend/config"
@@ -36,9 +38,6 @@ func main() {
 		AllowCredentials: true,
 	}))
 
-	app.Get("/", func(c *fiber.Ctx) error {
-		return c.SendString("Portfolio backend is running!")
-	})
 	app.Get("/health", func(c *fiber.Ctx) error {
 		if err := database.PingContext(c.UserContext()); err != nil {
 			return c.Status(fiber.StatusServiceUnavailable).JSON(fiber.Map{
@@ -55,9 +54,30 @@ func main() {
 	sessions := auth.SQLStore{DB: database}
 	routes.AuthRoutes(app, sessions, sessions, cfg.SessionCookieSecure, cfg.SessionCookieSameSite)
 	routes.AdminRoutes(app, sessions, cfg.SessionCookieSecure, cfg.SessionCookieSameSite)
+	registerFrontend(app, cfg.StaticDir)
 
 	log.Printf("Starting server on port %s...", cfg.AppPort)
 	if err := app.Listen(":" + cfg.AppPort); err != nil {
 		log.Fatalf("Backend server stopped: %v", err)
 	}
+}
+
+// registerFrontend serves built SPA assets when staticDir is configured, or falls back to a plain root status response.
+func registerFrontend(app *fiber.App, staticDir string) {
+	if staticDir == "" {
+		app.Get("/", func(c *fiber.Ctx) error {
+			return c.SendString("Portfolio backend is running!")
+		})
+		return
+	}
+
+	app.Static("/", staticDir)
+	indexFile := filepath.Join(staticDir, "index.html")
+	app.Get("/*", func(c *fiber.Ctx) error {
+		path := c.Path()
+		if path == "/api" || strings.HasPrefix(path, "/api/") {
+			return fiber.ErrNotFound
+		}
+		return c.SendFile(indexFile)
+	})
 }

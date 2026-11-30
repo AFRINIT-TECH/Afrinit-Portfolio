@@ -16,6 +16,7 @@ func TestConfigDefaults(t *testing.T) {
 		"FRONTEND_ORIGIN",
 		"SESSION_COOKIE_SECURE",
 		"SESSION_COOKIE_SAME_SITE",
+		"STATIC_DIR",
 	} {
 		t.Setenv(key, "")
 	}
@@ -46,14 +47,19 @@ func TestConfigDefaults(t *testing.T) {
 	if cfg.SessionCookieSameSite != "Lax" {
 		t.Errorf("Expected default SameSite Lax, got %s", cfg.SessionCookieSameSite)
 	}
+	if cfg.StaticDir != "" {
+		t.Errorf("Expected default StaticDir to be empty, got %s", cfg.StaticDir)
+	}
 }
 
 func TestConfigEnvOverride(t *testing.T) {
 	os.Setenv("APP_PORT", "8080")
 	os.Setenv("DB_NAME", "custom_portfolio")
+	os.Setenv("STATIC_DIR", "/app/static")
 	defer func() {
 		os.Unsetenv("APP_PORT")
 		os.Unsetenv("DB_NAME")
+		os.Unsetenv("STATIC_DIR")
 	}()
 
 	cfg, err := Load()
@@ -66,6 +72,9 @@ func TestConfigEnvOverride(t *testing.T) {
 	}
 	if cfg.DBName != "custom_portfolio" {
 		t.Errorf("Expected DBName custom_portfolio, got %s", cfg.DBName)
+	}
+	if cfg.StaticDir != "/app/static" {
+		t.Errorf("Expected StaticDir /app/static, got %s", cfg.StaticDir)
 	}
 }
 
