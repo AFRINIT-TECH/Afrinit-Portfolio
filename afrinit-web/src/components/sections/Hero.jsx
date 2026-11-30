@@ -26,10 +26,68 @@ const toSlug = (name) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)+/g, "");
 
+const serviceIconMap = {
+  code: (
+    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+    </svg>
+  ),
+  mobile: (
+    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+    </svg>
+  ),
+  social: (
+    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+    </svg>
+  ),
+  design: (
+    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-1.657 1.657a2 2 0 01-2.828 0l-2.829-2.828a2 2 0 010-2.828z" />
+    </svg>
+  ),
+  palette: (
+    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M12 2a10 10 0 00-9.95 11.05A7 7 0 009 20h1a2 2 0 002-2v-1a2 2 0 012-2h2.5a5.5 5.5 0 005.5-5.5A9.5 9.5 0 0012 2z" />
+      <circle cx="7.5" cy="9.5" r="1.2" fill="currentColor" />
+      <circle cx="12" cy="6.5" r="1.2" fill="currentColor" />
+      <circle cx="16.5" cy="9.5" r="1.2" fill="currentColor" />
+    </svg>
+  ),
+  marketing: (
+    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+    </svg>
+  ),
+  cloud: (
+    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+    </svg>
+  ),
+  shield: (
+    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+    </svg>
+  ),
+  support: (
+    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+      <circle cx="12" cy="12" r="3" strokeWidth="1.8" />
+    </svg>
+  ),
+  chart: (
+    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+    </svg>
+  ),
+};
+
 export const Hero = ({ onNavigate }) => {
   const archiveEntries = siteConfig.archives?.items?.slice(0, 3) || [];
   const testimonials = siteConfig.impact?.testimonials || [];
   const partnerLogos = siteConfig.partnerLogos || [];
+  const services = siteConfig.services || [];
 
   return (
     <div className="page-view w-full overflow-hidden">
@@ -305,44 +363,88 @@ export const Hero = ({ onNavigate }) => {
         </section>
       )}
 
-      {/* 8. Tools We Work With */}
-      <section className="relative w-full border-t border-black/10 bg-white px-5 py-20 sm:px-8 lg:px-14">
+      {/* 8. What We Build & Deliver (Replaces Engineering Tooling) */}
+      <section className="relative w-full border-t border-black/10 bg-white px-5 py-24 sm:px-8 lg:px-14">
         <div className="w-full">
-          <div className="viewport-animation mb-12 text-center">
+          <div className="viewport-animation mb-14 text-center">
             <div className="mb-3 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#6d001a]">
               <span className="h-px w-9 bg-[#6d001a]" />
-              Engineering Tooling
+              Services &amp; Capabilities
               <span className="h-px w-9 bg-[#6d001a]" />
             </div>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-black sm:text-4xl">
-              Tools we work with
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-black sm:text-4xl lg:text-5xl">
+              What We Build &amp; Deliver
             </h2>
-            <p className="mx-auto mt-3 max-w-lg text-sm text-[#454545]">
-              Modern, reliable languages and frameworks chosen for speed, dependability, and maintainability.
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#454545]">
+              Comprehensive digital engineering, design, marketing, and technical support services built to scale your organization.
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {siteConfig.solutions.techStack.map((stack, idx) => (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            {services.map((service, idx) => (
               <div
-                key={idx}
-                className={`viewport-animation delay-${(idx + 1) * 100} card-nerd rounded-2xl border border-black/10 bg-white p-6 shadow-sm`}
+                key={service.id || idx}
+                onClick={() => onNavigate && onNavigate(service.route || "solutions", { service: service.title })}
+                className={`viewport-animation delay-${((idx % 5) + 1) * 100} card-nerd group flex flex-col justify-between rounded-2xl border border-black/10 bg-white p-6 shadow-sm hover:border-[#6d001a]/40 hover:shadow-xl cursor-pointer transition-all duration-300`}
               >
-                <h3 className="font-display text-base font-bold text-[#6d001a]">
-                  {stack.category}
-                </h3>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {stack.technologies.map((t, tIdx) => (
-                    <span
-                      key={tIdx}
-                      className="rounded-lg bg-black px-3 py-1 text-xs font-semibold text-white/80"
-                    >
-                      {t}
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#6d001a]/10 text-[#6d001a] transition-all duration-300 group-hover:bg-[#6d001a] group-hover:text-white group-hover:scale-105">
+                      {serviceIconMap[service.icon] || serviceIconMap.code}
+                    </div>
+                    <span className="font-mono text-xs font-bold text-black/40 group-hover:text-[#6d001a] transition-colors">
+                      {service.number}
                     </span>
-                  ))}
+                  </div>
+
+                  <h3 className="font-display mt-5 text-lg font-bold text-black transition-colors group-hover:text-[#6d001a]">
+                    {service.title}
+                  </h3>
+
+                  <p className="mt-2 text-xs leading-relaxed text-[#454545] line-clamp-3">
+                    {service.description}
+                  </p>
+
+                  <div className="mt-4 flex flex-wrap gap-1.5 pt-3 border-t border-black/5">
+                    {service.tags.map((tag, tIdx) => (
+                      <span
+                        key={tIdx}
+                        className="rounded-md bg-black/[0.04] px-2 py-0.5 text-[11px] font-medium text-black/75 transition-colors group-hover:bg-black group-hover:text-white"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-5 pt-3 border-t border-black/10 flex items-center justify-between text-xs font-semibold text-[#6d001a]">
+                  <span className="group-hover:underline">Explore service</span>
+                  <span className="transition-transform duration-300 group-hover:translate-x-1.5">→</span>
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Quick Consultation Callout */}
+          <div className="viewport-animation delay-200 mt-12 flex flex-col sm:flex-row items-center justify-between gap-6 rounded-3xl border border-black/10 bg-[#fbfbfb] p-8 sm:p-10 shadow-sm">
+            <div className="max-w-2xl">
+              <span className="inline-block rounded-full bg-[#6d001a]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#6d001a]">
+                Tailored Engagements
+              </span>
+              <h3 className="font-display mt-2 text-xl sm:text-2xl font-extrabold text-black">
+                Have a project or specific requirement in mind?
+              </h3>
+              <p className="mt-2 text-sm text-[#454545] leading-relaxed">
+                Whether you need a dedicated web application, brand transformation, cloud migration, or ongoing SLA support, our team is ready to collaborate.
+              </p>
+            </div>
+            <button
+              onClick={() => onNavigate && onNavigate("contact")}
+              className="group inline-flex items-center gap-3 rounded-full bg-[#6d001a] px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition-all hover:bg-black hover:shadow-lg cursor-pointer shrink-0"
+            >
+              Start a project
+              <span className="transition-transform duration-300 group-hover:translate-x-1.5">→</span>
+            </button>
           </div>
         </div>
       </section>
