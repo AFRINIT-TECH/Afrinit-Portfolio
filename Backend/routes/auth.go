@@ -56,6 +56,11 @@ func AuthRoutes(
 				"error": "Invalid username or password",
 			})
 		}
+		if errors.Is(err, auth.ErrDatabaseUnavailable) {
+			return c.Status(fiber.StatusServiceUnavailable).JSON(fiber.Map{
+				"error": "Database unavailable",
+			})
+		}
 		if err != nil {
 			log.Printf("admin authentication failed: %v", err)
 			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
@@ -64,6 +69,11 @@ func AuthRoutes(
 		}
 
 		sessionID, expiresAt, err := sessions.Create(ctx, adminID, adminSessionTTL)
+		if errors.Is(err, auth.ErrDatabaseUnavailable) {
+			return c.Status(fiber.StatusServiceUnavailable).JSON(fiber.Map{
+				"error": "Database unavailable",
+			})
+		}
 		if err != nil {
 			log.Printf("admin session creation failed: %v", err)
 			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
@@ -96,6 +106,11 @@ func AuthRoutes(
 			ctx, cancel := context.WithTimeout(c.UserContext(), 5*time.Second)
 			defer cancel()
 			if err := sessions.Revoke(ctx, sessionID); err != nil {
+				if errors.Is(err, auth.ErrDatabaseUnavailable) {
+					return c.Status(fiber.StatusServiceUnavailable).JSON(fiber.Map{
+						"error": "Database unavailable",
+					})
+				}
 				log.Printf("admin session revocation failed: %v", err)
 				return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
 					"error": "Unable to revoke session",
