@@ -171,3 +171,61 @@ func TestLoginSurfacesAdminStoreFailures(t *testing.T) {
 		t.Error("Did not expect a session to be created when admin authentication fails")
 	}
 }
+
+func TestLoginReturnsServiceUnavailableWhenDatabaseUnavailable(t *testing.T) {
+	t.Run("during credential check", func(t *testing.T) {
+		sessions := &fakeSessionManager{sessionID: "token"}
+		app := fiber.New()
+		AuthRoutes(app, fakeAdminAuthenticator{err: auth.ErrDatabaseUnavailable}, sessions, false, "Lax")
+
+		req := httptest.NewRequest(http.MethodPost, "/api/auth/login", strings.NewReader(`{"username":"admin","password":"secret"}`))
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set(auth.SessionCookieConsentHeader, "accepted")
+		resp, err := app.Test(req)
+		if err != nil {
+			t.Fatalf("Request failed: %v", err)
+		}
+		defer resp.Body.Close()
+
+		if resp.StatusCode != fiber.StatusServiceUnavailable {
+			t.Errorf("Expected status %d, got %d", fiber.StatusServiceUnavailable, resp.StatusCode)
+		}
+	})
+
+	t.Run("during session creation", func(t *testing.T) {
+		sessions := &fakeSessionManager{err: auth.ErrDatabaseUnavailable}
+		app := fiber.New()
+		AuthRoutes(app, fakeAdminAuthenticator{adminID: "admin-123"}, sessions, false, "Lax")
+
+		req := httptest.NewRequest(http.MethodPost, "/api/auth/login", strings.NewReader(`{"username":"admin","password":"secret"}`))
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set(auth.SessionCookieConsentHeader, "accepted")
+		resp, err := app.Test(req)
+		if err != nil {
+			t.Fatalf("Request failed: %v", err)
+		}
+		defer resp.Body.Close()
+
+		if resp.StatusCode != fiber.StatusServiceUnavailable {
+			t.Errorf("Expected status %d, got %d", fiber.StatusServiceUnavailable, resp.StatusCode)
+		}
+	})
+}
+
+func TestLogoutReturnsServiceUnavailableWhenDatabaseUnavailable(t *testing.T) {
+	sessions := &fakeSessionManager{err: auth.ErrDatabaseUnavailable}
+	app := fiber.New()
+	AuthRoutes(app, fakeAdminAuthenticator{}, sessions, false, "Lax")
+
+	req := httptest.NewRequest(http.MethodPost, "/api/auth/logout", nil)
+	req.AddCookie(&http.Cookie{Name: auth.SessionCookieName, Value: "opaque-token"})
+	resp, err := app.Test(req)
+	if err != nil {
+		t.Fatalf("Request failed: %v", err)
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != fiber.StatusServiceUnavailable {
+		t.Errorf("Expected status %d, got %d", fiber.StatusServiceUnavailable, resp.StatusCode)
+	}
+}
