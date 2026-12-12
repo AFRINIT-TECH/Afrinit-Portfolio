@@ -1,6 +1,6 @@
 import { siteConfig } from "@/content/site";
 import { Logo } from "./Logo";
-import { SpiderButton } from "@/components/ui/SpiderButton";
+import { Button } from "@/components/ui/Button";
 
 export const Footer = ({ onNavigate, currentPage }) => {
   return (
@@ -17,14 +17,21 @@ export const Footer = ({ onNavigate, currentPage }) => {
                 Let's explore how our team can help you build dependable software.
               </p>
             </div>
-            <SpiderButton
-              onClick={() => onNavigate && onNavigate("contact")}
-              className="self-start px-8 py-4 text-sm font-bold md:self-auto"
+            <Button
+              variant="onDark"
+              size="lg"
+              className="self-start font-bold md:self-auto"
               contentClassName="gap-3"
+              onClick={() => onNavigate && onNavigate("contact")}
             >
               Get in touch
-              <span className="transition group-hover:translate-x-1">→</span>
-            </SpiderButton>
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              >
+                →
+              </span>
+            </Button>
           </div>
         </div>
       )}
