@@ -1,6 +1,7 @@
 package main
 
 import (
+	"database/sql"
 	"log"
 	"path/filepath"
 	"strings"
@@ -22,14 +23,28 @@ func main() {
 
 	database, err := db.Connect(cfg)
 	if err != nil {
-		log.Fatalf("Failed to connect to database: %v", err)
+		log.Printf("WARNING: Database unavailable at startup (%v). Starting in degraded mode; database-backed endpoints will return 503.", err)
+		database = nil
+	} else {
+		if err := db.RunInitialMigration(database); err != nil {
+			log.Printf("WARNING: Failed to run database migrations (%v). Starting in degraded mode; database-backed endpoints will return 503.", err)
+			_ = database.Close()
+			database = nil
+		} else {
+			defer database.Close()
+		}
 	}
-	defer database.Close()
 
-	if err := db.RunInitialMigration(database); err != nil {
-		log.Fatalf("Failed to run database migrations: %v", err)
+	app := newApp(cfg, database)
+
+	log.Printf("Starting server on port %s...", cfg.AppPort)
+	if err := app.Listen(":" + cfg.AppPort); err != nil {
+		log.Fatalf("Backend server stopped: %v", err)
 	}
+}
 
+// newApp builds and configures the Fiber application with optional database connectivity.
+func newApp(cfg *config.Config, database *sql.DB) *fiber.App {
 	app := fiber.New()
 	app.Use(cors.New(cors.Config{
 		AllowOrigins:     cfg.FrontendOrigin,
@@ -39,6 +54,12 @@ func main() {
 	}))
 
 	app.Get("/health", func(c *fiber.Ctx) error {
+		if database == nil {
+			return c.Status(fiber.StatusServiceUnavailable).JSON(fiber.Map{
+				"database": "disconnected",
+				"status":   "degraded",
+			})
+		}
 		if err := database.PingContext(c.UserContext()); err != nil {
 			return c.Status(fiber.StatusServiceUnavailable).JSON(fiber.Map{
 				"database": "disconnected",
@@ -55,11 +76,7 @@ func main() {
 	routes.AuthRoutes(app, sessions, sessions, cfg.SessionCookieSecure, cfg.SessionCookieSameSite)
 	routes.AdminRoutes(app, sessions, cfg.SessionCookieSecure, cfg.SessionCookieSameSite)
 	registerFrontend(app, cfg.StaticDir)
-
-	log.Printf("Starting server on port %s...", cfg.AppPort)
-	if err := app.Listen(":" + cfg.AppPort); err != nil {
-		log.Fatalf("Backend server stopped: %v", err)
-	}
+	return app
 }
 
 // registerFrontend serves built SPA assets when staticDir is configured, or falls back to a plain root status response.
