@@ -10,6 +10,11 @@
 
 set -euo pipefail
 
+# Ensure user-space PostgreSQL binaries are discoverable in non-interactive shells
+if [ -d "$HOME/.local/pgsql/bin" ]; then
+    export PATH="$HOME/.local/pgsql/bin:$PATH"
+fi
+
 # ------------------------------------------------------------------------------
 # 1. CONFIGURATION (Edit these defaults or pass arguments to the script)
 # ------------------------------------------------------------------------------
@@ -18,7 +23,7 @@ SCHEMA_PATH="${2:-Backend/db/migrations/000001_init_schema.up.sql}"
 
 # Connection parameters (defaults to local PostgreSQL instance)
 DB_HOST="${PGHOST:-127.0.0.1}"
-DB_PORT="${PGPORT:-5433}"
+DB_PORT="${PGPORT:-5432}"
 DB_USER="${PGUSER:-$(whoami)}"
 
 # ------------------------------------------------------------------------------
@@ -46,7 +51,7 @@ echo -e "[1/4] Checking PostgreSQL server status..."
 if ! pg_isready -h "$DB_HOST" -p "$DB_PORT" > /dev/null 2>&1; then
     echo -e "${YELLOW}PostgreSQL is not responding on ${DB_HOST}:${DB_PORT}. Attempting to start...${NC}"
     if [ -d "$HOME/postgres_data" ]; then
-        pg_ctl -D "$HOME/postgres_data" -l "$HOME/postgres_data/logfile" -o "-p ${DB_PORT}" start
+        pg_ctl -D "$HOME/postgres_data" -l "$HOME/postgres_data/logfile" -o "-p ${DB_PORT} -k /tmp" start
         sleep 1
     fi
 fi
@@ -95,18 +100,33 @@ echo -e "${BLUE}Current tables in '${TARGET_DB}':${NC}"
 psql -h "$DB_HOST" -p "$DB_PORT" -U "$DB_USER" -d "$TARGET_DB" -c '\dt'
 
 # ------------------------------------------------------------------------------
-# 7. SYNC WITH BACKEND .env IF PRESENT
+# 7. SYNC WITH BACKEND .env
 # ------------------------------------------------------------------------------
 ENV_FILE="Backend/.env"
+ENV_EXAMPLE="Backend/.env.example"
+if [ ! -f "$ENV_FILE" ] && [ -f "$ENV_EXAMPLE" ]; then
+    cp "$ENV_EXAMPLE" "$ENV_FILE"
+    echo -e "${GREEN}✓ Created ${ENV_FILE} from ${ENV_EXAMPLE}.${NC}"
+fi
+
 if [ -f "$ENV_FILE" ]; then
-    # Update DB_NAME in .env if it differs
-    if grep -q "^DB_NAME=" "$ENV_FILE"; then
-        sed -i "s/^DB_NAME=.*/DB_NAME=${TARGET_DB}/" "$ENV_FILE"
+    for pair in \
+        "DB_HOST=${DB_HOST}" \
+        "DB_PORT=${DB_PORT}" \
+        "DB_USER=${DB_USER}" \
+        "DB_NAME=${TARGET_DB}"; do
+        key="${pair%%=*}"
+        val="${pair#*=}"
+        if grep -q "^${key}=" "$ENV_FILE"; then
+            sed -i "s|^${key}=.*|${key}=${val}|" "$ENV_FILE"
+        else
+            echo "${key}=${val}" >> "$ENV_FILE"
+        fi
+    done
+    if grep -q "^DB_PASSWORD=your_secure_password$" "$ENV_FILE"; then
+        sed -i "s/^DB_PASSWORD=your_secure_password$/DB_PASSWORD=/" "$ENV_FILE"
     fi
-    if grep -q "^DB_PORT=" "$ENV_FILE"; then
-        sed -i "s/^DB_PORT=.*/DB_PORT=${DB_PORT}/" "$ENV_FILE"
-    fi
-    echo -e "${GREEN}✓ Synchronized DB_NAME='${TARGET_DB}' and DB_PORT='${DB_PORT}' in ${ENV_FILE}.${NC}"
+    echo -e "${GREEN}✓ Synchronized DB_HOST, DB_PORT, DB_USER, and DB_NAME in ${ENV_FILE}.${NC}"
 fi
 
 echo -e "===================================================="
