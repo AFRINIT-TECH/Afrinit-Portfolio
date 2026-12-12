@@ -3,7 +3,7 @@ import { siteConfig } from "@/content/site";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { MaintenanceBanner } from "./MaintenanceBanner";
-import { SpiderButton } from "@/components/ui/SpiderButton";
+import { Button } from "@/components/ui/Button";
 
 export const Header = ({ currentPage, onNavigate }) => {
   const headerRef = useRef(null);
@@ -157,44 +157,45 @@ export const Header = ({ currentPage, onNavigate }) => {
 
         {/* CTA & Mobile Menu */}
         <div className="flex items-center gap-3">
-          <SpiderButton
-            onClick={() => {
-              closeDropdown();
-              onNavigate("quote");
-            }}
-            className={`m-0 hidden items-center rounded-full border px-4 py-2.5 text-sm font-semibold transition sm:flex cursor-pointer ${
-              currentPage === "quote"
-                ? "border-[#6d001a] bg-[#6d001a] text-white"
-                : "border-black/20 bg-white text-black hover:border-[#6d001a] hover:text-[#6d001a]"
-            }`}
-          >
-            Request Quote
-          </SpiderButton>
-          <button
-            onClick={() => {
-              closeDropdown();
-              onNavigate(siteConfig.navigation.cta.page || "partners");
-            }}
-            className="m-0 hidden px-5 py-2.5 text-sm font-semibold shadow-sm sm:inline-flex rounded-full bg-[#6d001a] text-white hover:bg-black transition-colors cursor-pointer"
-          >
-            {siteConfig.navigation.cta.label}
-            <span className="transition-transform duration-300 group-hover:translate-x-1">
-              <svg
-                aria-hidden="true"
-                className="h-4 w-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth="2.5"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M14 5l7 7m0 0l-7 7m7-7H3"
-                />
-              </svg>
-            </span>
-          </button>
+          <div className="hidden items-center gap-3 sm:flex">
+            <Button
+              variant={currentPage === "quote" ? "dark" : "secondary"}
+              size="md"
+              onClick={() => {
+                closeDropdown();
+                onNavigate("quote");
+              }}
+            >
+              Request Quote
+            </Button>
+            <Button
+              variant="primary"
+              size="md"
+              contentClassName="gap-2"
+              onClick={() => {
+                closeDropdown();
+                onNavigate(siteConfig.navigation.cta.page || "partners");
+              }}
+            >
+              {siteConfig.navigation.cta.label}
+              <span className="transition-transform duration-200 group-hover:translate-x-0.5">
+                <svg
+                  aria-hidden="true"
+                  className="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M14 5l7 7m0 0l-7 7m7-7H3"
+                  />
+                </svg>
+              </span>
+            </Button>
+          </div>
           <MobileMenu currentPage={currentPage} onNavigate={onNavigate} />
         </div>
       </div>
