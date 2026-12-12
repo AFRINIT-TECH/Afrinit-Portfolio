@@ -159,25 +159,17 @@ export const Partners = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* Right Column: Signature Arch Placeholder & Visual */}
+          {/* Right Column: Signature Arch Visual — Azzmar Merchandise */}
           <div className="viewport-animation delay-300 relative w-full flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[360px] sm:max-w-[460px] lg:max-w-[520px] aspect-[4/5] mx-auto">
               {/* Arch frame */}
-              <div className="absolute inset-0 overflow-hidden rounded-t-[160px] sm:rounded-t-[240px] rounded-b-2xl bg-[#6d001a]/10 border border-black/10 shadow-2xl">
-                {/* Visual using existing SVG asset */}
+              <div className="absolute inset-0 overflow-hidden rounded-t-[160px] sm:rounded-t-[240px] rounded-b-2xl bg-[#dfdfdf] border border-black/10 shadow-2xl">
                 <img
-                  src="/hero/team.svg"
-                  alt="Azzmar Technology Studio Architecture"
-                  className="h-full w-full object-cover select-none transition-transform duration-700 ease-out hover:scale-105"
+                  src="/partners/azzmar-hoodie.jpeg"
+                  alt="Azzmar official studio hoodie merchandise"
+                  className="h-full w-full object-cover object-center select-none"
                   loading="eager"
                 />
-                {/* Ambient tint overlay */}
-                <div className="absolute inset-0 bg-black/10 mix-blend-multiply pointer-events-none" />
-              </div>
-
-              {/* Floating Pill Badge */}
-              <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 rounded-full bg-white px-3.5 py-1.5 sm:px-4 sm:py-2 text-[10px] sm:text-xs font-bold uppercase tracking-[0.16em] sm:tracking-[0.18em] text-black shadow-lg border border-black/10">
-                Studio Co-Founders • 20+ Products Shipped
               </div>
             </div>
           </div>
