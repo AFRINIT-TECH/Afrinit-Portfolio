@@ -2,7 +2,7 @@ import { Component } from "react";
 import { siteConfig } from "@/content/site";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { ParticleSwarm } from "@/components/ui/ParticleSwarm";
-import { SpiderButton } from "@/components/ui/SpiderButton";
+import { Button } from "@/components/ui/Button";
 
 class ParticleSwarmBoundary extends Component {
   state = { hasError: false };
@@ -129,13 +129,15 @@ export const Hero = ({ onNavigate }) => {
           </div>
 
           <div className="viewport-animation delay-400 mt-8 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
-            <SpiderButton
+            <Button
+              variant="primary"
+              size="lg"
+              className="w-full sm:w-auto"
+              contentClassName="gap-3"
               onClick={() => onNavigate && onNavigate("projects")}
-              className="w-full px-6 py-3.5 text-sm font-semibold sm:w-auto sm:px-7 sm:py-4"
-              contentClassName="gap-3 sm:gap-4"
             >
               {siteConfig.hero.primaryCta.label}
-              <span className="transition-transform duration-300 group-hover:translate-x-1.5">
+              <span className="transition-transform duration-200 group-hover:translate-x-1">
                 <svg
                   className="h-4 w-4"
                   fill="none"
@@ -146,13 +148,16 @@ export const Hero = ({ onNavigate }) => {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
               </span>
-            </SpiderButton>
-            <button
+            </Button>
+            <Button
+              variant="secondary"
+              size="lg"
+              className="w-full sm:w-auto"
+              contentClassName="gap-3"
               onClick={() => onNavigate && onNavigate(siteConfig.hero.secondaryCta.page || "partners")}
-              className="group inline-flex items-center justify-center gap-3 rounded-full border border-black/20 bg-white px-6 sm:px-7 py-3.5 sm:py-4 text-sm font-semibold text-black transition hover:bg-[#f5f5f5] hover:text-[#6d001a] cursor-pointer"
             >
               {siteConfig.hero.secondaryCta.label}
-              <span className="transition-transform duration-300 group-hover:translate-x-1">
+              <span className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                 <svg
                   className="h-4 w-4"
                   fill="none"
@@ -163,7 +168,7 @@ export const Hero = ({ onNavigate }) => {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
                 </svg>
               </span>
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -342,13 +347,15 @@ export const Hero = ({ onNavigate }) => {
             </blockquote>
 
             <div className="mt-10">
-              <button
+              <Button
+                variant="onDark"
+                size="lg"
+                contentClassName="gap-3"
                 onClick={() => onNavigate && onNavigate("about")}
-                className="group inline-flex items-center gap-3 rounded-full bg-[#6d001a] px-8 py-4 text-sm font-semibold text-white transition-all hover:bg-white hover:text-black cursor-pointer"
               >
                 {siteConfig.howWeWorkStatement.cta}
-                <span className="transition-transform duration-300 group-hover:translate-x-1.5">→</span>
-              </button>
+                <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+              </Button>
             </div>
           </div>
         </div>
@@ -438,13 +445,16 @@ export const Hero = ({ onNavigate }) => {
                 Whether you need a dedicated web application, brand transformation, cloud migration, or ongoing SLA support, our team is ready to collaborate.
               </p>
             </div>
-            <button
+            <Button
+              variant="primary"
+              size="md"
+              className="shrink-0 px-7 py-3.5 text-xs font-bold uppercase tracking-wider"
+              contentClassName="gap-3"
               onClick={() => onNavigate && onNavigate("contact")}
-              className="group inline-flex items-center gap-3 rounded-full bg-[#6d001a] px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition-all hover:bg-black hover:shadow-lg cursor-pointer shrink-0"
             >
               Start a project
-              <span className="transition-transform duration-300 group-hover:translate-x-1.5">→</span>
-            </button>
+              <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+            </Button>
           </div>
         </div>
       </section>
