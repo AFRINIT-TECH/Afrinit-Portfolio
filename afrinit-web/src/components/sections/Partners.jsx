@@ -4,11 +4,11 @@ import { MerchShowcase3D } from "@/components/ui/MerchShowcase3D";
 
 const merchItems = [
   {
-    src: "/partners/azzmar-hoodie.jpeg",
+    src: "/partners/azzmar-hoodie.png",
     alt: "Azzmar official studio hoodie merchandise",
   },
   {
-    src: "/partners/azzmar-tote.jpg",
+    src: "/partners/azzmar-tote.png",
     alt: "Azzmar official canvas tote bag merchandise",
   },
 ];
