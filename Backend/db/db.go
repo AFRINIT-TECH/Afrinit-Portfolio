@@ -6,6 +6,8 @@ import (
 	"embed"
 	"fmt"
 	"log"
+	"net/url"
+	"strings"
 	"time"
 
 	_ "github.com/jackc/pgx/v5/stdlib"
@@ -41,12 +43,28 @@ func Connect(cfg *config.Config) (*sql.DB, error) {
 		return nil, fmt.Errorf("database ping failed: %w", err)
 	}
 
-	log.Printf("Successfully connected to PostgreSQL at %s:%s (database: %s)", cfg.DBHost, cfg.DBPort, cfg.DBName)
+	host, port, dbName := cfg.DBHost, cfg.DBPort, cfg.DBName
+	if parsed, parseErr := url.Parse(cfg.DatabaseURL); parseErr == nil && parsed.Host != "" {
+		host = parsed.Hostname()
+		if parsedPort := parsed.Port(); parsedPort != "" {
+			port = parsedPort
+		} else {
+			port = "5432"
+		}
+		if parsedDB := strings.TrimPrefix(parsed.Path, "/"); parsedDB != "" {
+			dbName = parsedDB
+		}
+	}
+
+	log.Printf("Successfully connected to PostgreSQL at %s:%s (database: %s)", host, port, dbName)
 	return db, nil
 }
 
 // RunInitialMigration executes the embedded schema initialization script.
 func RunInitialMigration(db *sql.DB) error {
+	if db == nil {
+		return fmt.Errorf("database connection is nil")
+	}
 	script, err := migrationFS.ReadFile("migrations/000001_init_schema.up.sql")
 	if err != nil {
 		return fmt.Errorf("failed to read embedded migration file: %w", err)
