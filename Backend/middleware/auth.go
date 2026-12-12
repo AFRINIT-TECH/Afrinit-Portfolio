@@ -32,6 +32,11 @@ func RequireAuth(sessions SessionValidator, secureCookie bool, sameSite string) 
 			auth.ClearSessionCookie(c, secureCookie, sameSite)
 			return unauthorized(c)
 		}
+		if errors.Is(err, auth.ErrDatabaseUnavailable) {
+			return c.Status(fiber.StatusServiceUnavailable).JSON(fiber.Map{
+				"error": "Database unavailable",
+			})
+		}
 		if err != nil {
 			log.Printf("failed to validate admin session: %v", err)
 			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
