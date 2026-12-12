@@ -21,8 +21,9 @@ const (
 )
 
 var (
-	ErrInvalidCredentials = errors.New("invalid credentials")
-	ErrInvalidSession     = errors.New("invalid session")
+	ErrInvalidCredentials  = errors.New("invalid credentials")
+	ErrInvalidSession      = errors.New("invalid session")
+	ErrDatabaseUnavailable = errors.New("database unavailable")
 )
 
 type AdminAuthenticator interface {
@@ -40,6 +41,9 @@ type SQLStore struct {
 }
 
 func (s SQLStore) AuthenticateAdmin(ctx context.Context, username, password string) (string, error) {
+	if s.DB == nil {
+		return "", ErrDatabaseUnavailable
+	}
 	var adminID string
 	var passwordHash string
 	err := s.DB.QueryRowContext(
@@ -60,6 +64,9 @@ func (s SQLStore) AuthenticateAdmin(ctx context.Context, username, password stri
 }
 
 func (s SQLStore) Create(ctx context.Context, adminID string, ttl time.Duration) (string, time.Time, error) {
+	if s.DB == nil {
+		return "", time.Time{}, ErrDatabaseUnavailable
+	}
 	randomValue := make([]byte, 32)
 	if _, err := rand.Read(randomValue); err != nil {
 		return "", time.Time{}, fmt.Errorf("generate session token: %w", err)
@@ -85,6 +92,9 @@ func (s SQLStore) Create(ctx context.Context, adminID string, ttl time.Duration)
 }
 
 func (s SQLStore) Validate(ctx context.Context, sessionID string) (string, error) {
+	if s.DB == nil {
+		return "", ErrDatabaseUnavailable
+	}
 	var adminID string
 	err := s.DB.QueryRowContext(
 		ctx,
@@ -101,6 +111,9 @@ func (s SQLStore) Validate(ctx context.Context, sessionID string) (string, error
 }
 
 func (s SQLStore) Revoke(ctx context.Context, sessionID string) error {
+	if s.DB == nil {
+		return ErrDatabaseUnavailable
+	}
 	if _, err := s.DB.ExecContext(
 		ctx,
 		`DELETE FROM admin_sessions WHERE token_hash = $1`,
