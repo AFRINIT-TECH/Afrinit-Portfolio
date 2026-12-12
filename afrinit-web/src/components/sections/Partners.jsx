@@ -1,5 +1,17 @@
 import { useState } from "react";
 import { siteConfig } from "@/content/site";
+import { MerchShowcase3D } from "@/components/ui/MerchShowcase3D";
+
+const merchItems = [
+  {
+    src: "/partners/azzmar-hoodie.jpeg",
+    alt: "Azzmar official studio hoodie merchandise",
+  },
+  {
+    src: "/partners/azzmar-tote.jpg",
+    alt: "Azzmar official canvas tote bag merchandise",
+  },
+];
 
 export const Partners = ({ onNavigate }) => {
   const [selectedTrack, setSelectedTrack] = useState("");
@@ -159,18 +171,10 @@ export const Partners = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* Right Column: Signature Arch Visual — Azzmar Merchandise */}
+          {/* Right Column: 3D Azzmar Merchandise Showcase */}
           <div className="viewport-animation delay-300 relative w-full flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[360px] sm:max-w-[460px] lg:max-w-[520px] aspect-[4/5] mx-auto">
-              {/* Arch frame */}
-              <div className="absolute inset-0 overflow-hidden rounded-t-[160px] sm:rounded-t-[240px] rounded-b-2xl bg-[#dfdfdf] border border-black/10 shadow-2xl">
-                <img
-                  src="/partners/azzmar-hoodie.jpeg"
-                  alt="Azzmar official studio hoodie merchandise"
-                  className="h-full w-full object-cover object-center select-none"
-                  loading="eager"
-                />
-              </div>
+            <div className="relative w-full max-w-[380px] sm:max-w-[460px] lg:max-w-[520px] aspect-[4/5] mx-auto overflow-hidden">
+              <MerchShowcase3D items={merchItems} />
             </div>
           </div>
         </div>
