@@ -6,7 +6,11 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
+
+	"portfolio-Backend/auth"
+	"portfolio-Backend/config"
 
 	"github.com/gofiber/fiber/v2"
 )
@@ -82,4 +86,69 @@ func TestRegisterFrontendServesStaticAndSPAFallback(t *testing.T) {
 			t.Errorf("GET %s: expected body %q, got %q", tc.path, tc.wantBody, string(body))
 		}
 	}
+}
+
+func TestNewAppDegradedModeWithoutDatabase(t *testing.T) {
+	app := newApp(&config.Config{
+		FrontendOrigin:        "http://localhost:5173",
+		SessionCookieSameSite: "Lax",
+	}, nil)
+
+	t.Run("GET / returns 200", func(t *testing.T) {
+		resp, err := app.Test(httptest.NewRequest(http.MethodGet, "/", nil))
+		if err != nil {
+			t.Fatalf("GET / failed: %v", err)
+		}
+		defer resp.Body.Close()
+		if resp.StatusCode != http.StatusOK {
+			t.Fatalf("expected status 200, got %d", resp.StatusCode)
+		}
+	})
+
+	t.Run("GET /health returns 503 degraded", func(t *testing.T) {
+		resp, err := app.Test(httptest.NewRequest(http.MethodGet, "/health", nil))
+		if err != nil {
+			t.Fatalf("GET /health failed: %v", err)
+		}
+		defer resp.Body.Close()
+		body, err := io.ReadAll(resp.Body)
+		if err != nil {
+			t.Fatalf("read /health body failed: %v", err)
+		}
+		if resp.StatusCode != http.StatusServiceUnavailable {
+			t.Fatalf("expected status 503, got %d", resp.StatusCode)
+		}
+		want := `{"database":"disconnected","status":"degraded"}`
+		if strings.TrimSpace(string(body)) != want {
+			t.Fatalf("expected body %s, got %s", want, string(body))
+		}
+	})
+
+	t.Run("POST /api/auth/login returns 503", func(t *testing.T) {
+		req := httptest.NewRequest(http.MethodPost, "/api/auth/login", strings.NewReader(`{"username":"admin","password":"secret"}`))
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set(auth.SessionCookieConsentHeader, "accepted")
+		resp, err := app.Test(req)
+		if err != nil {
+			t.Fatalf("POST /api/auth/login failed: %v", err)
+		}
+		defer resp.Body.Close()
+		if resp.StatusCode != http.StatusServiceUnavailable {
+			t.Fatalf("expected status 503, got %d", resp.StatusCode)
+		}
+	})
+
+	t.Run("GET /api/admin/dashboard returns 503", func(t *testing.T) {
+		req := httptest.NewRequest(http.MethodGet, "/api/admin/dashboard", nil)
+		req.Header.Set(auth.SessionCookieConsentHeader, "accepted")
+		req.AddCookie(&http.Cookie{Name: auth.SessionCookieName, Value: "session-token"})
+		resp, err := app.Test(req)
+		if err != nil {
+			t.Fatalf("GET /api/admin/dashboard failed: %v", err)
+		}
+		defer resp.Body.Close()
+		if resp.StatusCode != http.StatusServiceUnavailable {
+			t.Fatalf("expected status 503, got %d", resp.StatusCode)
+		}
+	})
 }
