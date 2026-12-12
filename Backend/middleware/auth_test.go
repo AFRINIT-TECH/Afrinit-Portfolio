@@ -136,3 +136,22 @@ func TestRequireAuthRejectsMissingCookieConsent(t *testing.T) {
 		t.Errorf("Expected status %d, got %d", fiber.StatusForbidden, resp.StatusCode)
 	}
 }
+
+func TestRequireAuthReturnsServiceUnavailableWhenDatabaseUnavailable(t *testing.T) {
+	app := fiber.New()
+	app.Get("/admin", RequireAuth(testSessionValidator{err: auth.ErrDatabaseUnavailable}, false, "Lax"))
+
+	req := httptest.NewRequest(http.MethodGet, "/admin", nil)
+	req.AddCookie(&http.Cookie{Name: auth.SessionCookieName, Value: "valid-looking"})
+	req.Header.Set(auth.SessionCookieConsentHeader, "accepted")
+
+	resp, err := app.Test(req)
+	if err != nil {
+		t.Fatalf("Request failed: %v", err)
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != fiber.StatusServiceUnavailable {
+		t.Errorf("Expected status %d, got %d", fiber.StatusServiceUnavailable, resp.StatusCode)
+	}
+}
