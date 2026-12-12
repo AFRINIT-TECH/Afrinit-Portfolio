@@ -2,11 +2,10 @@ import { Component, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
-const CARD_WIDTH = 2.02;
-const CARD_HEIGHT = 2.52;
-const CARD_RADIUS = 0.14;
-const CARD_DEPTH = 0.08;
-const BEVEL_SIZE = 0.018;
+const MAX_WIDTH = 2.2;
+const MAX_HEIGHT = 2.6;
+const SLICE_OFFSETS = [-0.01, -0.005, 0, 0.005, 0.01];
+const FACE_OFFSET_Z = 0.014;
 
 const ROTATE_DURATION = 5.2;
 const HOLD_DURATION = 0.65;
@@ -16,37 +15,16 @@ const SLIDE_DISTANCE = 3.2;
 const easeInOutCubic = (t) =>
   t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-function createRoundedRectShape(width, height, radius) {
-  const shape = new THREE.Shape();
-  const halfW = width / 2;
-  const halfH = height / 2;
-  const r = Math.min(radius, halfW, halfH);
-
-  shape.moveTo(-halfW + r, -halfH);
-  shape.lineTo(halfW - r, -halfH);
-  shape.quadraticCurveTo(halfW, -halfH, halfW, -halfH + r);
-  shape.lineTo(halfW, halfH - r);
-  shape.quadraticCurveTo(halfW, halfH, halfW - r, halfH);
-  shape.lineTo(-halfW + r, halfH);
-  shape.quadraticCurveTo(-halfW, halfH, -halfW, halfH - r);
-  shape.lineTo(-halfW, -halfH + r);
-  shape.quadraticCurveTo(-halfW, -halfH, -halfW + r, -halfH);
-
-  return shape;
-}
-
-function createNormalizedFaceGeometry(shape, width, height) {
-  const geometry = new THREE.ShapeGeometry(shape, 24);
-  const pos = geometry.attributes.position;
-  const uvs = new Float32Array(pos.count * 2);
-
-  for (let i = 0; i < pos.count; i += 1) {
-    uvs[i * 2] = (pos.getX(i) + width / 2) / width;
-    uvs[i * 2 + 1] = (pos.getY(i) + height / 2) / height;
+function getPlaneSize(texture) {
+  const img = texture?.image;
+  if (!img || !img.width || !img.height) {
+    return [2.0, 2.5];
   }
-
-  geometry.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
-  return geometry;
+  const aspect = img.width / img.height;
+  if (aspect > MAX_WIDTH / MAX_HEIGHT) {
+    return [MAX_WIDTH, MAX_WIDTH / aspect];
+  }
+  return [MAX_HEIGHT * aspect, MAX_HEIGHT];
 }
 
 function createFloorShadowTexture() {
@@ -78,25 +56,6 @@ function createFloorShadowTexture() {
   return texture;
 }
 
-function applyCoverFit(texture, targetWidth, targetHeight) {
-  const img = texture.image;
-  if (!img || !img.width || !img.height) return;
-
-  const imageAspect = img.width / img.height;
-  const cardAspect = targetWidth / targetHeight;
-
-  if (imageAspect > cardAspect) {
-    const repeatX = cardAspect / imageAspect;
-    texture.repeat.set(repeatX, 1);
-    texture.offset.set((1 - repeatX) / 2, 0);
-  } else {
-    const repeatY = imageAspect / cardAspect;
-    texture.repeat.set(1, repeatY);
-    texture.offset.set(0, (1 - repeatY) / 2);
-  }
-  texture.needsUpdate = true;
-}
-
 class WebGLErrorBoundary extends Component {
   state = { hasError: false };
 
@@ -118,31 +77,17 @@ class WebGLErrorBoundary extends Component {
 
 const MerchStage = ({ items, animate }) => {
   const [textureState, setTextureState] = useState({ ready: false, textures: [] });
-  const cardRefs = useRef([]);
+  const itemRefs = useRef([]);
   const materialRefs = useRef([]);
   const activeIndexRef = useRef(0);
   const phaseRef = useRef("rotate");
   const elapsedRef = useRef(0);
 
-  const { bodyGeometry, faceGeometry, shadowGeometry, shadowTexture } = useMemo(() => {
-    const shape = createRoundedRectShape(CARD_WIDTH, CARD_HEIGHT, CARD_RADIUS);
-    const body = new THREE.ExtrudeGeometry(shape, {
-      depth: CARD_DEPTH,
-      bevelEnabled: true,
-      bevelThickness: BEVEL_SIZE,
-      bevelSize: BEVEL_SIZE,
-      bevelSegments: 4,
-      curveSegments: 24,
-    });
-    body.translate(0, 0, -CARD_DEPTH / 2);
-
-    const face = createNormalizedFaceGeometry(shape, CARD_WIDTH, CARD_HEIGHT);
-    const shadow = new THREE.PlaneGeometry(CARD_WIDTH * 1.15, 0.72);
+  const { shadowGeometry, shadowTexture } = useMemo(() => {
+    const shadow = new THREE.PlaneGeometry(MAX_WIDTH * 0.9, 0.65);
     const shadowTex = createFloorShadowTexture();
 
     return {
-      bodyGeometry: body,
-      faceGeometry: face,
       shadowGeometry: shadow,
       shadowTexture: shadowTex,
     };
@@ -150,12 +95,10 @@ const MerchStage = ({ items, animate }) => {
 
   useEffect(() => {
     return () => {
-      bodyGeometry.dispose();
-      faceGeometry.dispose();
       shadowGeometry.dispose();
       shadowTexture?.dispose();
     };
-  }, [bodyGeometry, faceGeometry, shadowGeometry, shadowTexture]);
+  }, [shadowGeometry, shadowTexture]);
 
   useEffect(() => {
     let cancelled = false;
@@ -192,7 +135,7 @@ const MerchStage = ({ items, animate }) => {
           texture.wrapS = THREE.ClampToEdgeWrapping;
           texture.wrapT = THREE.ClampToEdgeWrapping;
           texture.anisotropy = 8;
-          applyCoverFit(texture, CARD_WIDTH, CARD_HEIGHT);
+          texture.needsUpdate = true;
           loadedTextures[index] = texture;
           markSettled();
         },
@@ -210,24 +153,46 @@ const MerchStage = ({ items, animate }) => {
     };
   }, [items]);
 
-  const setCardOpacity = (index, opacity) => {
+  const itemLayouts = useMemo(() => {
+    if (!textureState.ready) return [];
+    return items.map((_, index) => {
+      const texture = textureState.textures[index] || null;
+      const [width, height] = getPlaneSize(texture);
+      return {
+        geometry: new THREE.PlaneGeometry(width, height),
+        height,
+      };
+    });
+  }, [items, textureState]);
+
+  useEffect(() => {
+    return () => {
+      itemLayouts.forEach((layout) => layout.geometry.dispose());
+    };
+  }, [itemLayouts]);
+
+  const setItemOpacity = (index, opacity) => {
     const mats = materialRefs.current[index];
     if (!mats) return;
-    if (mats.body) mats.body.opacity = opacity;
     if (mats.front) mats.front.opacity = opacity;
     if (mats.back) mats.back.opacity = opacity;
-    if (mats.shadow) mats.shadow.opacity = opacity * 0.85;
+    if (mats.slices) {
+      mats.slices.forEach((sliceMat) => {
+        if (sliceMat) sliceMat.opacity = opacity;
+      });
+    }
+    if (mats.shadow) mats.shadow.opacity = opacity * 0.75;
   };
 
   useEffect(() => {
     if (!textureState.ready) return;
-    cardRefs.current.forEach((group, index) => {
+    itemRefs.current.forEach((group, index) => {
       if (!group) return;
       const isInitial = index === 0;
       group.visible = isInitial;
-      group.position.set(0, -0.04, 0);
+      group.position.set(0, -0.02, 0);
       group.rotation.set(0, 0, 0);
-      setCardOpacity(index, isInitial ? 1 : 0);
+      setItemOpacity(index, isInitial ? 1 : 0);
     });
   }, [items, textureState.ready]);
 
@@ -239,20 +204,20 @@ const MerchStage = ({ items, animate }) => {
 
     const count = items.length;
     const activeIdx = activeIndexRef.current % count;
-    const activeCard = cardRefs.current[activeIdx];
-    if (!activeCard) return;
+    const activeItem = itemRefs.current[activeIdx];
+    if (!activeItem) return;
 
     if (phaseRef.current === "rotate") {
       const t = Math.min(elapsedRef.current / ROTATE_DURATION, 1);
       const smoothProgress = 0.35 * t + 0.65 * (0.5 - 0.5 * Math.cos(Math.PI * t));
-      activeCard.visible = true;
-      activeCard.position.set(0, -0.04 + Math.sin(t * Math.PI * 2) * 0.04, 0);
-      activeCard.rotation.set(
+      activeItem.visible = true;
+      activeItem.position.set(0, -0.02 + Math.sin(t * Math.PI * 2) * 0.04, 0);
+      activeItem.rotation.set(
         Math.sin(t * Math.PI * 2) * 0.035,
         smoothProgress * Math.PI * 2,
         0,
       );
-      setCardOpacity(activeIdx, 1);
+      setItemOpacity(activeIdx, 1);
 
       if (t >= 1) {
         elapsedRef.current = 0;
@@ -262,10 +227,10 @@ const MerchStage = ({ items, animate }) => {
     }
 
     if (phaseRef.current === "hold") {
-      activeCard.visible = true;
-      activeCard.position.set(0, -0.04, 0);
-      activeCard.rotation.set(0, 0, 0);
-      setCardOpacity(activeIdx, 1);
+      activeItem.visible = true;
+      activeItem.position.set(0, -0.02, 0);
+      activeItem.rotation.set(0, 0, 0);
+      setItemOpacity(activeIdx, 1);
 
       if (elapsedRef.current >= HOLD_DURATION) {
         elapsedRef.current = 0;
@@ -276,33 +241,33 @@ const MerchStage = ({ items, animate }) => {
 
     if (phaseRef.current === "slide") {
       const nextIdx = (activeIdx + 1) % count;
-      const nextCard = cardRefs.current[nextIdx];
+      const nextItem = itemRefs.current[nextIdx];
       const t = Math.min(elapsedRef.current / SLIDE_DURATION, 1);
       const eased = easeInOutCubic(t);
 
-      activeCard.visible = true;
-      activeCard.position.set(-SLIDE_DISTANCE * eased, -0.04, 0);
-      activeCard.rotation.set(0, -0.22 * eased, 0);
-      setCardOpacity(activeIdx, Math.max(0, 1 - eased * 1.15));
+      activeItem.visible = true;
+      activeItem.position.set(-SLIDE_DISTANCE * eased, -0.02, 0);
+      activeItem.rotation.set(0, -0.22 * eased, 0);
+      setItemOpacity(activeIdx, Math.max(0, 1 - eased * 1.15));
 
-      if (nextCard) {
-        nextCard.visible = true;
-        nextCard.position.set(SLIDE_DISTANCE * (1 - eased), -0.04, 0);
-        nextCard.rotation.set(0, 0.22 * (1 - eased), 0);
-        setCardOpacity(nextIdx, Math.min(1, eased * 1.25));
+      if (nextItem) {
+        nextItem.visible = true;
+        nextItem.position.set(SLIDE_DISTANCE * (1 - eased), -0.02, 0);
+        nextItem.rotation.set(0, 0.22 * (1 - eased), 0);
+        setItemOpacity(nextIdx, Math.min(1, eased * 1.25));
       }
 
       if (t >= 1) {
-        activeCard.visible = false;
-        activeCard.position.set(0, -0.04, 0);
-        activeCard.rotation.set(0, 0, 0);
-        setCardOpacity(activeIdx, 0);
+        activeItem.visible = false;
+        activeItem.position.set(0, -0.02, 0);
+        activeItem.rotation.set(0, 0, 0);
+        setItemOpacity(activeIdx, 0);
 
-        if (nextCard) {
-          nextCard.visible = true;
-          nextCard.position.set(0, -0.04, 0);
-          nextCard.rotation.set(0, 0, 0);
-          setCardOpacity(nextIdx, 1);
+        if (nextItem) {
+          nextItem.visible = true;
+          nextItem.position.set(0, -0.02, 0);
+          nextItem.rotation.set(0, 0, 0);
+          setItemOpacity(nextIdx, 1);
         }
 
         activeIndexRef.current = nextIdx;
@@ -312,45 +277,36 @@ const MerchStage = ({ items, animate }) => {
     }
   });
 
-  const faceOffsetZ = CARD_DEPTH / 2 + BEVEL_SIZE + 0.002;
-
   return (
     <>
-      <ambientLight intensity={1.8} />
-      <directionalLight position={[3.5, 4.5, 5]} intensity={1.0} color="#ffffff" />
-      <directionalLight position={[-4, 2, -3]} intensity={0.5} color="#f5e6ea" />
+      <ambientLight intensity={1.95} />
+      <directionalLight position={[3.5, 4.5, 5]} intensity={0.95} color="#ffffff" />
+      <directionalLight position={[-4, 2, -3]} intensity={0.45} color="#f5e6ea" />
 
       {textureState.ready &&
         items.map((item, index) => {
           const texture = textureState.textures[index] || null;
+          const layout = itemLayouts[index];
+          if (!layout) return null;
+
           const materialKey = texture ? texture.uuid : "placeholder";
           if (!materialRefs.current[index]) {
-            materialRefs.current[index] = {};
+            materialRefs.current[index] = { slices: [] };
+          } else if (!materialRefs.current[index].slices) {
+            materialRefs.current[index].slices = [];
           }
 
           return (
             <group
               key={item.src}
               ref={(el) => {
-                cardRefs.current[index] = el;
+                itemRefs.current[index] = el;
               }}
               visible={index === 0}
-              position={[0, -0.04, 0]}
+              position={[0, -0.02, 0]}
             >
-              <mesh geometry={bodyGeometry}>
-                <meshStandardMaterial
-                  ref={(el) => {
-                    materialRefs.current[index].body = el;
-                  }}
-                  color="#1f1f22"
-                  metalness={0.32}
-                  roughness={0.38}
-                  transparent
-                  opacity={index === 0 ? 1 : 0}
-                />
-              </mesh>
-
-              <mesh geometry={faceGeometry} position={[0, 0, faceOffsetZ]}>
+              {/* Front silhouette cutout */}
+              <mesh geometry={layout.geometry} position={[0, 0, FACE_OFFSET_Z]}>
                 <meshStandardMaterial
                   key={`front-${materialKey}`}
                   ref={(el) => {
@@ -358,17 +314,20 @@ const MerchStage = ({ items, animate }) => {
                     if (el && texture) el.needsUpdate = true;
                   }}
                   map={texture}
-                  color={texture ? "#ffffff" : "#e5e5e5"}
-                  roughness={0.55}
-                  metalness={0.04}
+                  color="#ffffff"
+                  roughness={0.72}
+                  metalness={0.02}
                   transparent
+                  alphaTest={0.08}
+                  side={THREE.FrontSide}
                   opacity={index === 0 ? 1 : 0}
                 />
               </mesh>
 
+              {/* Back silhouette cutout */}
               <mesh
-                geometry={faceGeometry}
-                position={[0, 0, -faceOffsetZ]}
+                geometry={layout.geometry}
+                position={[0, 0, -FACE_OFFSET_Z]}
                 rotation={[0, Math.PI, 0]}
               >
                 <meshStandardMaterial
@@ -378,18 +337,46 @@ const MerchStage = ({ items, animate }) => {
                     if (el && texture) el.needsUpdate = true;
                   }}
                   map={texture}
-                  color={texture ? "#ffffff" : "#e5e5e5"}
-                  roughness={0.55}
-                  metalness={0.04}
+                  color="#ffffff"
+                  roughness={0.72}
+                  metalness={0.02}
                   transparent
+                  alphaTest={0.08}
+                  side={THREE.FrontSide}
                   opacity={index === 0 ? 1 : 0}
                 />
               </mesh>
 
+              {/* Inner silhouette depth slices (follows cutout alpha, no rectangular card) */}
+              {SLICE_OFFSETS.map((zOffset, sliceIdx) => (
+                <mesh
+                  key={`slice-${sliceIdx}`}
+                  geometry={layout.geometry}
+                  position={[0, 0, zOffset]}
+                >
+                  <meshStandardMaterial
+                    key={`slice-mat-${sliceIdx}-${materialKey}`}
+                    ref={(el) => {
+                      materialRefs.current[index].slices[sliceIdx] = el;
+                      if (el && texture) el.needsUpdate = true;
+                    }}
+                    map={texture}
+                    color="#e4e1dc"
+                    roughness={0.88}
+                    metalness={0.0}
+                    transparent
+                    alphaTest={0.5}
+                    side={THREE.DoubleSide}
+                    opacity={index === 0 ? 1 : 0}
+                  />
+                </mesh>
+              ))}
+
+              {/* Soft studio floor shadow directly beneath standalone merch item */}
               {shadowTexture && (
                 <mesh
                   geometry={shadowGeometry}
-                  position={[0, -CARD_HEIGHT / 2 - 0.16, 0]}
+                  position={[0, -layout.height / 2 - 0.16, 0]}
                   rotation={[-Math.PI / 2, 0, 0]}
                 >
                   <meshBasicMaterial
@@ -399,7 +386,7 @@ const MerchStage = ({ items, animate }) => {
                     map={shadowTexture}
                     transparent
                     depthWrite={false}
-                    opacity={index === 0 ? 0.85 : 0}
+                    opacity={index === 0 ? 0.75 : 0}
                   />
                 </mesh>
               )}
@@ -450,7 +437,7 @@ export const MerchShowcase3D = ({ items = [], className = "" }) => {
     <img
       src={firstItem.src}
       alt={firstItem.alt || "Azzmar studio merchandise"}
-      className="h-full w-full object-cover object-center select-none"
+      className="h-full w-full object-contain object-center select-none"
       loading="eager"
     />
   ) : null;
