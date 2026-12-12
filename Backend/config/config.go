@@ -2,6 +2,7 @@ package config
 
 import (
 	"fmt"
+	"net"
 	"net/url"
 	"os"
 	"strconv"
@@ -39,8 +40,10 @@ type Config struct {
 
 // Load reads configuration from .env file (if present) and system environment variables.
 func Load() (*Config, error) {
-	// Attempt loading .env file. If it doesn't exist, ignore error as env vars may be set in system/container.
-	_ = godotenv.Load()
+	// Attempt loading .env file from CWD, falling back to Backend/.env when run from repo root.
+	if err := godotenv.Load(); err != nil {
+		_ = godotenv.Load("Backend/.env")
+	}
 
 	publicURL := getEnv("PUBLIC_URL", "http://localhost:3000")
 	sessionCookieSecure := strings.HasPrefix(strings.ToLower(publicURL), "https://")
@@ -90,15 +93,24 @@ func Load() (*Config, error) {
 
 	// If DATABASE_URL is not set directly, build DSN from discrete variables
 	if cfg.DatabaseURL == "" {
-		cfg.DatabaseURL = fmt.Sprintf(
-			"postgres://%s:%s@%s:%s/%s?sslmode=%s",
-			url.QueryEscape(cfg.DBUser),
-			url.QueryEscape(cfg.DBPassword),
-			cfg.DBHost,
-			cfg.DBPort,
-			cfg.DBName,
-			cfg.DBSSLMode,
-		)
+		var userInfo *url.Userinfo
+		if cfg.DBPassword != "" {
+			userInfo = url.UserPassword(cfg.DBUser, cfg.DBPassword)
+		} else {
+			userInfo = url.User(cfg.DBUser)
+		}
+		query := url.Values{}
+		if cfg.DBSSLMode != "" {
+			query.Set("sslmode", cfg.DBSSLMode)
+		}
+		dsn := &url.URL{
+			Scheme:   "postgres",
+			User:     userInfo,
+			Host:     net.JoinHostPort(cfg.DBHost, cfg.DBPort),
+			Path:     "/" + cfg.DBName,
+			RawQuery: query.Encode(),
+		}
+		cfg.DatabaseURL = dsn.String()
 	}
 
 	return cfg, nil
