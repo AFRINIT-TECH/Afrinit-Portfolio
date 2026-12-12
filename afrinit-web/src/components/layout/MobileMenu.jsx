@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { siteConfig } from "@/content/site";
-import { SpiderButton } from "@/components/ui/SpiderButton";
+import { Button } from "@/components/ui/Button";
 
 export const MobileMenu = ({ currentPage, onNavigate }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -208,28 +208,33 @@ export const MobileMenu = ({ currentPage, onNavigate }) => {
 
             {/* Bottom Actions */}
             <div className="mt-4 pt-3.5 border-t border-black/10 space-y-2.5">
-              <SpiderButton
+              <Button
+                variant={currentPage === "quote" ? "dark" : "secondary"}
+                className="min-h-[44px] w-full text-xs uppercase tracking-wider"
                 onClick={() => {
                   onNavigate("quote");
                   closeMenu();
                 }}
-                className={`flex items-center justify-center min-h-[44px] w-full rounded-full border font-semibold text-xs uppercase tracking-wider transition-all text-center px-4 py-2.5 cursor-pointer ${
-                  currentPage === "quote"
-                    ? "border-[#6d001a] bg-[#6d001a] text-white"
-                    : "border-black/20 bg-white text-black hover:border-[#6d001a] hover:text-[#6d001a]"
-                }`}
               >
                 Request Quote
-              </SpiderButton>
-              <button
+              </Button>
+              <Button
+                variant="primary"
+                className="min-h-[46px] w-full text-xs uppercase tracking-wider"
+                contentClassName="gap-2"
                 onClick={() => {
                   onNavigate(siteConfig.navigation.cta.page || "partners");
                   closeMenu();
                 }}
-                className="min-h-[46px] w-full px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-wider shadow-md rounded-full bg-[#6d001a] text-white hover:bg-white hover:text-black transition-colors"
               >
-                Partner with us <span aria-hidden="true">→</span>
-              </button>
+                Partner with us{" "}
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:translate-x-1"
+                >
+                  →
+                </span>
+              </Button>
 
               <div className="text-center text-[11px] text-[#525252]">
                 {siteConfig.contact.email ? (
