@@ -104,3 +104,43 @@ func TestConfigRejectsInsecureSameSiteNone(t *testing.T) {
 		t.Error("Expected SameSite=None without Secure to be rejected")
 	}
 }
+
+func TestConfigBuildsDatabaseURLSafely(t *testing.T) {
+	t.Run("empty password has no dangling colon", func(t *testing.T) {
+		t.Setenv("DATABASE_URL", "")
+		t.Setenv("DB_USER", "valentine")
+		t.Setenv("DB_PASSWORD", "")
+		t.Setenv("DB_HOST", "127.0.0.1")
+		t.Setenv("DB_PORT", "5432")
+		t.Setenv("DB_NAME", "afrinit_portfolio")
+		t.Setenv("DB_SSLMODE", "disable")
+
+		cfg, err := Load()
+		if err != nil {
+			t.Fatalf("Expected no error, got %v", err)
+		}
+		want := "postgres://valentine@127.0.0.1:5432/afrinit_portfolio?sslmode=disable"
+		if cfg.DatabaseURL != want {
+			t.Errorf("Expected DatabaseURL %q, got %q", want, cfg.DatabaseURL)
+		}
+	})
+
+	t.Run("password with spaces and symbols uses percent-encoding", func(t *testing.T) {
+		t.Setenv("DATABASE_URL", "")
+		t.Setenv("DB_USER", "postgres")
+		t.Setenv("DB_PASSWORD", "p@ss word#1")
+		t.Setenv("DB_HOST", "localhost")
+		t.Setenv("DB_PORT", "5432")
+		t.Setenv("DB_NAME", "afrinit_portfolio")
+		t.Setenv("DB_SSLMODE", "disable")
+
+		cfg, err := Load()
+		if err != nil {
+			t.Fatalf("Expected no error, got %v", err)
+		}
+		want := "postgres://postgres:p%40ss%20word%231@localhost:5432/afrinit_portfolio?sslmode=disable"
+		if cfg.DatabaseURL != want {
+			t.Errorf("Expected DatabaseURL %q, got %q", want, cfg.DatabaseURL)
+		}
+	})
+}
