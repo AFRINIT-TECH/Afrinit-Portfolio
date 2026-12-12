@@ -80,7 +80,7 @@ From the repository root directory, run the automated setup script:
 ```
 
 **What this executes automatically:**
-- Verifies PostgreSQL server status on `127.0.0.1:5433`.
+- Verifies PostgreSQL server status on `127.0.0.1:5432`.
 - Creates the `afrinit_portfolio` database (if not already existing).
 - Applies the initial database schema (`Backend/db/migrations/000001_init_schema.up.sql`).
 - Prints the verified list of created tables (`admins`, `gallery_items`, `success_stories`, `contact_inquiries`).
@@ -115,7 +115,7 @@ go run main.go
 
 Expected startup output:
 ```text
-Successfully connected to PostgreSQL at 127.0.0.1:5433 (database: afrinit_portfolio)
+Successfully connected to PostgreSQL at 127.0.0.1:5432 (database: afrinit_portfolio)
 Starting server on port 3000...
 ```
 
