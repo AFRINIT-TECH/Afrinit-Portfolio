@@ -370,7 +370,7 @@ func buildRouteJSONLD(meta seoRouteMeta, origin string) string {
 			"url":   origin + "/logo.jpg",
 		},
 		"email":  "mailto:afrinit.tech@gmail.com",
-		"sameAs": []string{"https://github.com/AFRINIT-TECH"},
+		"sameAs": []string{"https://github.com/AFRINIT-TECH", "https://www.linkedin.com/company/afrinit/"},
 		"address": map[string]any{
 			"@type":           "PostalAddress",
 			"addressLocality": "Kisumu",
@@ -420,7 +420,7 @@ func buildRouteJSONLD(meta seoRouteMeta, origin string) string {
 			"url":           origin,
 			"image":         origin + "/logo.jpg",
 			"email":         "mailto:afrinit.tech@gmail.com",
-			"sameAs":        []string{"https://github.com/AFRINIT-TECH"},
+			"sameAs":        []string{"https://github.com/AFRINIT-TECH", "https://www.linkedin.com/company/afrinit/"},
 			"address": map[string]any{
 				"@type":           "PostalAddress",
 				"addressLocality": "Kisumu",
