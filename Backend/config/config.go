@@ -30,12 +30,13 @@ type Config struct {
 	DBConnMaxIdleTime time.Duration
 
 	// Static assets / Image upload storage
-	UploadDir             string
-	StaticDir             string
-	PublicURL             string
-	FrontendOrigin        string
-	SessionCookieSecure   bool
-	SessionCookieSameSite string
+	UploadDir              string
+	StaticDir              string
+	PublicURL              string
+	FrontendOrigin         string
+	SessionCookieSecure    bool
+	SessionCookieSameSite  string
+	GoogleSiteVerification string
 }
 
 // Load reads configuration from .env file (if present) and system environment variables.
@@ -85,10 +86,11 @@ func Load() (*Config, error) {
 		DBConnMaxIdleTime:     getEnvAsDuration("DB_CONN_MAX_IDLE_TIME", 5*time.Minute),
 		UploadDir:             getEnv("UPLOAD_DIR", "./uploads"),
 		StaticDir:             getEnv("STATIC_DIR", ""),
-		PublicURL:             publicURL,
-		FrontendOrigin:        getEnv("FRONTEND_ORIGIN", "http://localhost:5173"),
-		SessionCookieSecure:   sessionCookieSecure,
-		SessionCookieSameSite: sessionCookieSameSite,
+		PublicURL:              publicURL,
+		FrontendOrigin:         getEnv("FRONTEND_ORIGIN", "http://localhost:5173"),
+		SessionCookieSecure:    sessionCookieSecure,
+		SessionCookieSameSite:  sessionCookieSameSite,
+		GoogleSiteVerification: getEnv("GOOGLE_SITE_VERIFICATION", ""),
 	}
 
 	// If DATABASE_URL is not set directly, build DSN from discrete variables
