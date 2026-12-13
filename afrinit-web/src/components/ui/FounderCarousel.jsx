@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { ImagePlaceholder } from "./ImagePlaceholder";
+import { AppLink } from "./AppLink";
 
 const toSlug = (name) =>
   name
@@ -143,7 +144,10 @@ export const FounderCarousel = ({ members = [], onNavigate, isPreview = false })
                 {m.image ? (
                   <img
                     src={m.image}
-                    alt={m.name}
+                    alt={`${m.name}, ${m.role} and ${m.title} at AZZMAR`}
+                    width={80}
+                    height={80}
+                    decoding="async"
                     className="h-full w-full object-cover object-[center_20%]"
                     loading="lazy"
                   />
@@ -197,7 +201,10 @@ export const FounderCarousel = ({ members = [], onNavigate, isPreview = false })
                 <div className="relative h-full w-full overflow-hidden">
                   <img
                     src={currentMember.image}
-                    alt={currentMember.name}
+                    alt={`${currentMember.name}, ${currentMember.role} at AZZMAR — ${currentMember.title}`}
+                    width={480}
+                    height={600}
+                    decoding="async"
                     className="h-full w-full object-cover object-[center_20%] select-none transition-transform duration-700 ease-out hover:scale-105"
                     loading="lazy"
                   />
@@ -347,19 +354,19 @@ export const FounderCarousel = ({ members = [], onNavigate, isPreview = false })
                     )}
                   </>
                 ) : (
-                  <button
-                    type="button"
-                    onClick={() => onNavigate && onNavigate("team")}
+                  <AppLink
+                    to="team"
+                    onNavigate={onNavigate}
                     className="text-xs font-bold text-[#6d001a] hover:text-black transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     View {currentMember.name.split(" ")[0]}’s full profile
                     <span>→</span>
-                  </button>
+                  </AppLink>
                 )}
               </div>
 
               <span className="text-xs uppercase font-bold tracking-wider text-black/50">
-                Azzmar Co-Founder
+                AZZMAR Co-Founder
               </span>
             </div>
           </div>

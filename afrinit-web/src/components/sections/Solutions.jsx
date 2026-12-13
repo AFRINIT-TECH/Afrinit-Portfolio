@@ -1,5 +1,8 @@
 import { useState, useEffect } from "react";
 import { siteConfig } from "@/content/site";
+import { SERVICES_CATALOG } from "@/content/services";
+import { AppLink } from "@/components/ui/AppLink";
+import { Button } from "@/components/ui/Button";
 
 const iconMap = {
   code: "M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4",
@@ -48,25 +51,85 @@ export const Solutions = ({ onNavigate, navParams }) => {
     },
   ];
 
+  const panelLinks = [
+    { to: "services/web-application-development", label: "Explore web application development →" },
+    { to: "services/custom-software-development", label: "Explore custom software development →" },
+    { to: "partners", label: "Explore tech partnerships →" },
+    { to: "services/ui-ux-design", label: "Explore UI/UX design →" },
+    { to: "services/it-consulting-support", label: "Explore IT consulting & support →" },
+  ];
+
   return (
     <div className="page-view w-full overflow-hidden">
       {/* 1. Header Section */}
-      <section className="relative min-h-[45vh] w-full px-5 pt-16 pb-12 sm:px-8 lg:px-14 lg:pt-24 lg:pb-16">
+      <section className="relative min-h-[42vh] w-full px-5 pt-16 pb-12 sm:px-8 lg:px-14 lg:pt-24 lg:pb-16">
         <div className="w-full">
-          <div className="viewport-animation mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#6d001a]">
+          <div className="mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#6d001a]">
             <span className="h-px w-9 bg-[#6d001a]" />
-            What We Do • Software Services
+            Software Services • Kisumu &amp; Kenya
           </div>
-          <h1 className="viewport-animation delay-100 font-display text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl text-black max-w-5xl break-words">
-            Software solutions built for clarity, speed, and reliability.
+          <h1 className="font-display text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl text-black max-w-5xl break-words">
+            Software solutions built for clarity, speed, and reliability in Kenya.
           </h1>
-          <p className="viewport-animation delay-200 mt-6 sm:mt-8 max-w-3xl text-base sm:text-xl leading-relaxed text-[#454545]">
+          <p className="mt-6 sm:mt-8 max-w-3xl text-base sm:text-xl leading-relaxed text-[#454545]">
             {siteConfig.solutions.description}
           </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button variant="primary" size="md" to="quote" onNavigate={onNavigate}>
+              Request a Quote →
+            </Button>
+            <Button variant="secondary" size="md" to="contact" onNavigate={onNavigate}>
+              Talk to Our Team
+            </Button>
+          </div>
         </div>
       </section>
 
-      {/* 2. Custom Software vs Off-The-Shelf */}
+      {/* 2. Dedicated Service Pages Grid */}
+      <section className="relative w-full border-y border-black/10 bg-[#fafafa] px-5 py-16 sm:px-8 lg:px-14">
+        <div className="w-full">
+          <div className="mb-10">
+            <div className="mb-3 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#6d001a]">
+              <span className="h-px w-9 bg-[#6d001a]" />
+              Dedicated Service Guides
+            </div>
+            <h2 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-black">
+              Specialized services for businesses in Kisumu &amp; across Kenya
+            </h2>
+            <p className="mt-3 max-w-2xl text-sm sm:text-base text-[#454545]">
+              Select any service below to explore scope, deliverables, technologies, and how AZZMAR approaches delivery.
+            </p>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {SERVICES_CATALOG.map((svc) => (
+              <AppLink
+                key={svc.slug}
+                to={`services/${svc.slug}`}
+                onNavigate={onNavigate}
+                className="card-nerd group rounded-2xl border border-black/10 bg-white p-6 shadow-sm hover:border-[#6d001a]/50 flex flex-col justify-between"
+              >
+                <div>
+                  <span className="inline-block rounded-full bg-[#6d001a]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#6d001a]">
+                    {svc.badge}
+                  </span>
+                  <h3 className="font-display mt-4 text-lg font-bold text-black group-hover:text-[#6d001a] transition-colors">
+                    {svc.name}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-[#454545] line-clamp-3">
+                    {svc.intro}
+                  </p>
+                </div>
+                <span className="mt-5 pt-3 border-t border-black/10 text-xs font-bold text-[#6d001a]">
+                  View {svc.shortTitle} →
+                </span>
+              </AppLink>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Custom Software vs Off-The-Shelf */}
       <section className="relative w-full px-5 py-8 sm:py-12 sm:px-8 lg:px-14">
         <div className="viewport-animation w-full rounded-3xl border border-black/10 bg-white p-6 sm:p-12 shadow-lg">
           <div className="mb-8 sm:mb-10 text-center">
@@ -77,7 +140,7 @@ export const Solutions = ({ onNavigate, navParams }) => {
               Off-The-Shelf Tools vs. Custom Software
             </h2>
             <p className="mt-3 max-w-xl mx-auto text-xs sm:text-sm text-[#454545]">
-              Why teams choose custom software built specifically around their operations.
+              Why Kenyan teams choose custom software built specifically around their operations.
             </p>
           </div>
 
@@ -93,50 +156,50 @@ export const Solutions = ({ onNavigate, navParams }) => {
                 </div>
                 <ul className="mt-6 space-y-3.5 text-xs sm:text-sm text-[#454545]">
                   <li className="flex items-start gap-2.5">
-                    <span className="text-red-500 font-bold">✕</span>
+                    <span className="text-red-500 font-bold" aria-hidden="true">✕</span>
                     Recurring per-seat monthly license fees that grow over time
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="text-red-500 font-bold">✕</span>
-                    Rigid interfaces that force your workflows into someone else's mold
+                    <span className="text-red-500 font-bold" aria-hidden="true">✕</span>
+                    Rigid interfaces that force your workflows into someone else&apos;s mold
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="text-red-500 font-bold">✕</span>
+                    <span className="text-red-500 font-bold" aria-hidden="true">✕</span>
                     Limited control over data storage and custom integrations
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="text-red-500 font-bold">✕</span>
+                    <span className="text-red-500 font-bold" aria-hidden="true">✕</span>
                     Zero code ownership or ability to customize core logic
                   </li>
                 </ul>
               </div>
             </div>
 
-            {/* Azzmar Custom Software */}
+            {/* AZZMAR Custom Software */}
             <div className="rounded-2xl border-2 border-[#6d001a] bg-black p-8 text-white shadow-xl flex flex-col justify-between relative overflow-hidden">
               <div className="absolute right-0 top-0 h-32 w-32 rounded-full bg-[#6d001a]/15 blur-xl" />
               <div className="relative z-10">
                 <div className="flex items-center justify-between pb-4 border-b border-white/10">
                   <h3 className="font-display text-xl font-bold text-white">
-                    Azzmar Custom Software
+                    AZZMAR Custom Software
                   </h3>
                   <span className="text-xs font-bold text-emerald-400 uppercase">100% Tailored</span>
                 </div>
                 <ul className="mt-6 space-y-3.5 text-xs sm:text-sm text-white/80">
                   <li className="flex items-start gap-2.5">
-                    <span className="text-emerald-400 font-bold">✓</span>
+                    <span className="text-emerald-400 font-bold" aria-hidden="true">✓</span>
                     100% intellectual property ownership with zero ongoing license fees
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="text-emerald-400 font-bold">✓</span>
+                    <span className="text-emerald-400 font-bold" aria-hidden="true">✓</span>
                     Engineered to match your exact operational logic and user needs
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="text-emerald-400 font-bold">✓</span>
+                    <span className="text-emerald-400 font-bold" aria-hidden="true">✓</span>
                     Flexible integrations with your databases, tools, and third-party APIs
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="text-emerald-400 font-bold">✓</span>
+                    <span className="text-emerald-400 font-bold" aria-hidden="true">✓</span>
                     Direct co-founder collaboration throughout design and delivery
                   </li>
                 </ul>
@@ -146,7 +209,7 @@ export const Solutions = ({ onNavigate, navParams }) => {
         </div>
       </section>
 
-      {/* 3. Services Practice Panels */}
+      {/* 4. Services Practice Panels */}
       <section className="relative w-full px-5 py-20 sm:px-8 lg:px-14">
         <div className="w-full">
           <div className="viewport-animation mb-14">
@@ -163,113 +226,83 @@ export const Solutions = ({ onNavigate, navParams }) => {
           </div>
 
           <div className="space-y-4">
-            {siteConfig.solutions.services.map((service, index) => (
-              <div
-                key={index}
-                id={`service-panel-${index}`}
-                className={`viewport-animation delay-${((index % 4) + 1) * 75} card-nerd rounded-3xl border border-black/10 bg-white shadow-sm overflow-hidden scroll-mt-28`}
-              >
-                <button
-                  onClick={() => setOpenPanel(openPanel === index ? null : index)}
-                  className="w-full flex items-start sm:items-center gap-4 sm:gap-5 p-5 sm:p-8 text-left cursor-pointer"
-                  aria-expanded={openPanel === index}
+            {siteConfig.solutions.services.map((service, index) => {
+              const linkInfo = panelLinks[index];
+              return (
+                <div
+                  key={index}
+                  id={`service-panel-${index}`}
+                  className={`viewport-animation delay-${((index % 4) + 1) * 75} card-nerd rounded-3xl border border-black/10 bg-white shadow-sm overflow-hidden scroll-mt-28`}
                 >
-                  <div className="flex h-11 w-11 sm:h-14 sm:w-14 flex-shrink-0 items-center justify-center rounded-2xl bg-[#6d001a]/10 text-[#6d001a]">
+                  <button
+                    type="button"
+                    onClick={() => setOpenPanel(openPanel === index ? null : index)}
+                    className="w-full flex items-start sm:items-center gap-4 sm:gap-5 p-5 sm:p-8 text-left cursor-pointer"
+                    aria-expanded={openPanel === index}
+                  >
+                    <div className="flex h-11 w-11 sm:h-14 sm:w-14 flex-shrink-0 items-center justify-center rounded-2xl bg-[#6d001a]/10 text-[#6d001a]">
+                      <svg
+                        className="h-6 w-6 sm:h-7 sm:w-7"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        aria-hidden="true"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d={iconMap[service.icon] || iconMap.code}
+                        />
+                      </svg>
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="font-display text-lg sm:text-xl font-bold text-black">
+                        {service.title}
+                      </h3>
+                      <p className="mt-1 text-xs sm:text-sm text-[#454545]">{service.description}</p>
+                    </div>
                     <svg
-                      className="h-6 w-6 sm:h-7 sm:w-7"
+                      className={`h-5 w-5 flex-shrink-0 text-[#6d001a] transition-transform duration-300 mt-1 sm:mt-0 ${
+                        openPanel === index ? "rotate-180" : ""
+                      }`}
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
-                      strokeWidth="1.8"
+                      strokeWidth="2.5"
+                      aria-hidden="true"
                     >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d={iconMap[service.icon] || iconMap.code}
-                      />
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                     </svg>
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="font-display text-lg sm:text-xl font-bold text-black">
-                      {service.title}
-                    </h3>
-                    <p className="mt-1 text-xs sm:text-sm text-[#454545]">{service.description}</p>
-                  </div>
-                  <svg
-                    className={`h-5 w-5 flex-shrink-0 text-[#6d001a] transition-transform duration-300 mt-1 sm:mt-0 ${
-                      openPanel === index ? "rotate-180" : ""
+                  </button>
+                  <div
+                    className={`faq-answer grid transition-all duration-300 ${
+                      openPanel === index ? "is-open grid-rows-[1fr]" : "grid-rows-[0fr]"
                     }`}
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
                   >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                  </svg>
-                </button>
-                <div
-                  className={`faq-answer grid transition-all duration-300 ${
-                    openPanel === index ? "is-open grid-rows-[1fr]" : "grid-rows-[0fr]"
-                  }`}
-                >
-                  <div className="overflow-hidden">
-                    <div className="px-5 pb-6 pt-4 sm:px-8 sm:pb-8 sm:pl-[90px] text-sm leading-relaxed text-[#454545] border-t border-black/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                      <p className="max-w-2xl">{service.details}</p>
-                      {index === 0 && (
-                        <button
-                          type="button"
-                          onClick={() => onNavigate && onNavigate("projects")}
-                          className="inline-flex items-center gap-2 rounded-full bg-[#6d001a] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#4d0012] transition cursor-pointer shrink-0 self-start sm:self-auto"
-                        >
-                          View web projects →
-                        </button>
-                      )}
-                      {index === 1 && (
-                        <button
-                          type="button"
-                          onClick={() => onNavigate && onNavigate("impact")}
-                          className="inline-flex items-center gap-2 rounded-full bg-[#6d001a] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#4d0012] transition cursor-pointer shrink-0 self-start sm:self-auto"
-                        >
-                          View operational impact →
-                        </button>
-                      )}
-                      {index === 2 && (
-                        <button
-                          type="button"
-                          onClick={() => onNavigate && onNavigate("partners")}
-                          className="inline-flex items-center gap-2 rounded-full bg-[#6d001a] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#4d0012] transition cursor-pointer shrink-0 self-start sm:self-auto"
-                        >
-                          Explore tech partnerships →
-                        </button>
-                      )}
-                      {index === 3 && (
-                        <button
-                          type="button"
-                          onClick={() => onNavigate && onNavigate("projects")}
-                          className="inline-flex items-center gap-2 rounded-full bg-[#6d001a] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#4d0012] transition cursor-pointer shrink-0 self-start sm:self-auto"
-                        >
-                          View designed platforms →
-                        </button>
-                      )}
-                      {index === 4 && (
-                        <button
-                          type="button"
-                          onClick={() => onNavigate && onNavigate("team")}
-                          className="inline-flex items-center gap-2 rounded-full bg-[#6d001a] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#4d0012] transition cursor-pointer shrink-0 self-start sm:self-auto"
-                        >
-                          Meet our engineers →
-                        </button>
-                      )}
+                    <div className="overflow-hidden">
+                      <div className="px-5 pb-6 pt-4 sm:px-8 sm:pb-8 sm:pl-[90px] text-sm leading-relaxed text-[#454545] border-t border-black/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <p className="max-w-2xl">{service.details}</p>
+                        {linkInfo && (
+                          <AppLink
+                            to={linkInfo.to}
+                            onNavigate={onNavigate}
+                            className="inline-flex items-center gap-2 rounded-full bg-[#6d001a] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#4d0012] transition cursor-pointer shrink-0 self-start sm:self-auto"
+                          >
+                            {linkInfo.label}
+                          </AppLink>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 4. Disciplines: Research, Design, Development */}
+      {/* 5. Disciplines: Research, Design, Development */}
       {siteConfig.capabilities && (
         <section className="relative w-full px-5 py-24 sm:px-8 lg:px-14 border-t border-black/10 bg-white">
           <div className="w-full">
@@ -324,7 +357,7 @@ export const Solutions = ({ onNavigate, navParams }) => {
         </section>
       )}
 
-      {/* 5. Practice Focus Areas */}
+      {/* 6. Practice Focus Areas */}
       <section id="industry-sectors" className="relative w-full px-5 py-24 sm:px-8 lg:px-14 scroll-mt-28">
         <div className="w-full">
           <div className="viewport-animation mb-14">
@@ -336,7 +369,7 @@ export const Solutions = ({ onNavigate, navParams }) => {
               Sectors where custom software helps
             </h2>
             <p className="mt-4 max-w-2xl text-base text-[#454545]">
-              We build tools for businesses and organizations looking to simplify operations and serve customers better.
+              We build tools for Kenyan businesses and organizations looking to simplify operations and serve customers better.
             </p>
           </div>
 
@@ -363,7 +396,7 @@ export const Solutions = ({ onNavigate, navParams }) => {
         </div>
       </section>
 
-      {/* 6. Technical Tooling */}
+      {/* 7. Technical Tooling */}
       <section id="tech-stack-section" className="relative w-full px-5 py-24 sm:px-8 lg:px-14 border-t border-black/10 bg-white scroll-mt-28">
         <div className="w-full">
           <div className="viewport-animation mb-14">
@@ -404,7 +437,7 @@ export const Solutions = ({ onNavigate, navParams }) => {
         </div>
       </section>
 
-      {/* 7. Solutions In-Page FAQ */}
+      {/* 8. Solutions In-Page FAQ */}
       <section className="relative w-full px-5 py-24 sm:px-8 lg:px-14">
         <div className="mx-auto max-w-4xl">
           <div className="viewport-animation mb-12 text-center">
@@ -425,9 +458,10 @@ export const Solutions = ({ onNavigate, navParams }) => {
                 <button
                   type="button"
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                  aria-expanded={openFaq === idx}
                   className="w-full flex items-center justify-between gap-4 text-left font-display font-bold text-base sm:text-lg text-black cursor-pointer"
                 >
-                  {faq.q}
+                  <span>{faq.q}</span>
                   <span className={`text-[#6d001a] transition-transform duration-200 ${openFaq === idx ? "rotate-180" : ""}`}>
                     ▼
                   </span>

@@ -6,11 +6,11 @@ export const siteConfig = {
       "Platform is currently under maintenance — Please do not mind the placeholders while updates are underway",
   },
   meta: {
-    name: "Azzmar",
-    title: "Azzmar | Software Team",
+    name: "AZZMAR",
+    title: "Software Development Company in Kisumu, Kenya | AZZMAR",
     description:
-      "Azzmar is a software team founded by five co-founders based in Nairobi and Kisumu, Kenya, open to remote work. We build custom web applications, business systems, backend APIs, and UI/UX design.",
-    locale: "en_US",
+      "Looking for reliable software developers in Kisumu, Kenya? We build custom software, professional websites, web applications and digital solutions that help businesses grow.",
+    locale: "en_KE",
   },
 
   navigation: {
@@ -31,60 +31,83 @@ export const siteConfig = {
   },
 
   hero: {
-    eyebrow: "Nairobi / Kisumu / Remote",
-    titleLine1: "Five co-founders building software",
-    titleLine2: "crafted for real-world impact",
+    eyebrow: "Kisumu • Nairobi • Remote Across Kenya",
+    titleLine1: "Building Digital Solutions for Businesses",
+    titleLine2: "in Kisumu and Across Kenya.",
     paragraph:
-      "Azzmar is a software team founded by five co-founders based in Nairobi and Kisumu, Kenya, and open to remote work. We build custom web applications, business systems, and backend infrastructure.",
+      "AZZMAR is a software development company in Kisumu and Nairobi, Kenya, founded by five co-founders. We design and engineer custom software, professional websites, web applications, mobile apps, and IT solutions that help organizations across Kenya grow.",
     primaryCta: {
-      label: "Check our work",
-      page: "projects",
+      label: "Request a Quote",
+      page: "quote",
     },
     secondaryCta: {
-      label: "Explore partnerships",
-      page: "partners",
+      label: "Explore Our Services",
+      page: "solutions",
     },
     image: {
       src: "/hero/team.svg",
-      alt: "Azzmar Software Studio Architecture and Engineering",
+      alt: "AZZMAR software developers in Kisumu and Nairobi building custom web applications and business systems",
     },
     stats: [
       { value: "20+", label: "Products shipped by our team" },
-      { value: "5", label: "Co-founders" },
-      { value: "2", label: "Kenyan cities, plus remote" },
+      { value: "5", label: "Engineering co-founders" },
+      { value: "2", label: "Kenyan hubs (Kisumu & Nairobi)" },
     ],
   },
 
   corePillars: [
     {
-      title: "Custom Web Applications",
-      subheading: "Responsive, accessible, and fast web software tailored to your workflow",
+      title: "Website Design & Web Applications",
+      subheading: "Responsive websites and custom web applications built in Kenya",
       description:
-        "We build bespoke web applications from requirements to deployment. Designed to fit your operational processes, user expectations, and infrastructure realities.",
-      badge: "Web Applications",
-      page: "projects",
-      cta: "Explore web projects",
+        "From company websites to full-stack web portals, our web developers in Kisumu and Nairobi build fast, accessible, SEO-ready platforms tailored to your workflow.",
+      badge: "Web Development",
+      page: "services/web-application-development",
+      cta: "Explore web applications",
     },
     {
-      title: "Business & Management Systems",
-      subheading: "Streamlined operational tools, internal portals, and dashboards",
+      title: "Custom Software & Business Systems",
+      subheading: "Streamlined operational tools, internal portals, and automation",
       description:
-        "We develop management platforms that consolidate data, eliminate manual paperwork, and provide clear operational visibility.",
-      badge: "Business Systems",
-      page: "solutions",
-      cta: "Explore business systems",
-      navParams: { serviceIndex: 1 },
+        "We engineer custom business management software in Kenya that consolidates data, eliminates manual paperwork, and gives your team 100% code ownership.",
+      badge: "Custom Software",
+      page: "services/custom-software-development",
+      cta: "Explore custom software",
     },
     {
-      title: "Backend, APIs & Maintenance",
-      subheading: "Reliable service architectures, database design, and ongoing updates",
+      title: "SaaS, APIs & IT Consulting",
+      subheading: "Scalable cloud platforms, system integrations, and ongoing support",
       description:
-        "We architect robust APIs and data layers, connect third-party services, and maintain your platforms so they stay fast, secure, and dependable.",
-      badge: "APIs & Support",
-      page: "partners",
-      cta: "Explore tech partnerships",
+        "We architect multi-tenant SaaS products, connect payment and third-party APIs, and provide dependable IT consulting and software maintenance across Kenya.",
+      badge: "IT & Cloud Support",
+      page: "services/it-consulting-support",
+      cta: "Explore IT consulting",
     },
   ],
+
+  localSeo: {
+    eyebrow: "Kisumu • Western Kenya • Nairobi",
+    heading: "Your software development & IT partner in Kisumu, Kenya",
+    description:
+      "Based in Kisumu and Nairobi, AZZMAR works directly with startups, SMEs, cooperatives, healthcare clinics, legal practices, and institutions across Kisumu County, Western Kenya, and East Africa.",
+    highlights: [
+      {
+        title: "Software & Web Developers in Kisumu County",
+        description:
+          "Collaborate face-to-face in Kisumu or Nairobi—or remotely across time zones—with the five co-founders designing and writing your code.",
+      },
+      {
+        title: "Built for Kenyan Business Realities",
+        description:
+          "We engineer responsive websites, mobile-friendly web apps, and offline-resilient systems suited to local bandwidth, devices, and operational workflows.",
+      },
+      {
+        title: "Full Ownership & Transparent Delivery",
+        description:
+          "Every engagement includes clear scoping, iterative milestone demos, plain communication, and 100% client intellectual property ownership.",
+      },
+    ],
+  },
 
   // Collaborating partners and ecosystem platforms
   partnerLogos: [
@@ -112,10 +135,10 @@ export const siteConfig = {
   about: {
     title: "Who we are",
     description:
-      "Azzmar is a software team founded by five co-founders: Michael Clay, Mercy Moraa, Valentine Awili, Millicent Adhiambo, and Grace Nyaboke. We are based in Nairobi and Kisumu, Kenya, and we are open to remote work. Collectively, our team has shipped more than 20 products.",
+      "AZZMAR is a software development team founded by five co-founders: Michael Clay, Mercy Moraa, Valentine Awili, Millicent Adhiambo, and Grace Nyaboke. We are based in Kisumu and Nairobi, Kenya, and work remotely worldwide. Collectively, our team has shipped more than 20 products.",
     image: {
       src: "/about/workspace.svg",
-      alt: "Azzmar workspace environment in Nairobi and Kisumu",
+      alt: "AZZMAR software engineering workspace in Kisumu and Nairobi, Kenya",
     },
     points: [
       {
@@ -126,7 +149,7 @@ export const siteConfig = {
       {
         title: "Direct co-founder collaboration",
         description:
-          "When you partner with Azzmar, you collaborate directly with the five co-founders building your product—no layers of middlemen or bureaucracy.",
+          "When you partner with AZZMAR, you collaborate directly with the five co-founders building your product—no layers of middlemen or bureaucracy.",
       },
       {
         title: "Long-term ownership & clean code",
@@ -197,9 +220,9 @@ export const siteConfig = {
   },
 
   solutions: {
-    title: "What we build & solve",
+    title: "Software development services & technology solutions",
     description:
-      "We build custom web applications, business and management systems, backend and APIs, UI/UX design, and provide ongoing maintenance.",
+      "AZZMAR delivers website design and development, custom software, web applications, mobile apps, SaaS platforms, UI/UX design, and IT consulting in Kisumu and across Kenya.",
     services: [
       {
         title: "Custom Web Applications",
@@ -298,7 +321,7 @@ export const siteConfig = {
       description:
         "High-performance, scalable web portals, SaaS platforms, and enterprise dashboards built with modern frontend and backend architectures.",
       tags: ["React & Next.js", "Node.js & Go", "REST & GraphQL APIs", "Custom Dashboards", "Progressive Web Apps"],
-      route: "solutions",
+      route: "services/web-application-development",
     },
     {
       id: "mobile-application",
@@ -309,18 +332,18 @@ export const siteConfig = {
       description:
         "Native and cross-platform mobile apps delivering fluid user experiences, offline capabilities, and high-security mobile architectures.",
       tags: ["React Native", "Flutter", "iOS & Android", "Offline Sync", "Push Notifications"],
-      route: "solutions",
+      route: "services/mobile-app-development",
     },
     {
       id: "social-media-management",
       number: "03",
-      title: "Social Media Management",
-      badge: "Brand Presence",
+      title: "Website Design & Development",
+      badge: "Web Presence",
       icon: "social",
       description:
-        "Strategic content creation, active community engagement, campaign scheduling, and performance analytics to build brand loyalty.",
-      tags: ["Content Strategy", "Community Growth", "Campaign Scheduling", "Social Analytics", "Audience Engagement"],
-      route: "contact",
+        "Fast, mobile-first business websites, institutional portals, and e-commerce platforms engineered for search visibility and customer conversion.",
+      tags: ["Responsive Design", "Business Websites", "E-Commerce", "Technical SEO", "Fast Loading"],
+      route: "services/website-design-development",
     },
     {
       id: "ui-ux-design",
@@ -331,29 +354,29 @@ export const siteConfig = {
       description:
         "Human-centered user interface design, interactive Figma prototypes, design systems, and usability workflows that convert.",
       tags: ["Figma Prototyping", "User Research", "Design Systems", "Wireframing", "Usability Testing"],
-      route: "solutions",
+      route: "services/ui-ux-design",
     },
     {
       id: "branding-graphic-design",
       number: "05",
-      title: "Branding & Graphic Design",
-      badge: "Visual Identity",
+      title: "Custom Business Software",
+      badge: "Operations & ERP",
       icon: "palette",
       description:
-        "Memorable visual identities, brand guidelines, logo systems, typography, and cohesive marketing collateral across media.",
-      tags: ["Logo Systems", "Visual Identity", "Style Guides", "Marketing Collateral", "Typography"],
-      route: "contact",
+        "Tailored management platforms, inventory ledgers, queue systems, and workflow automation built around how your Kenyan business operates.",
+      tags: ["Business Systems", "Workflow Automation", "PostgreSQL", "Role Access", "Full IP Ownership"],
+      route: "services/custom-software-development",
     },
     {
       id: "digital-marketing-seo",
       number: "06",
-      title: "Digital Marketing and SEO",
-      badge: "Search & Growth",
+      title: "SaaS Platform Development",
+      badge: "Multi-Tenant Cloud",
       icon: "marketing",
       description:
-        "Technical search engine optimization, keyword targeting, conversion rate optimization, and organic visibility strategies.",
-      tags: ["Technical SEO", "Keyword Strategy", "Content Marketing", "Conversion (CRO)", "Search Analytics"],
-      route: "solutions",
+        "End-to-end Software-as-a-Service engineering from MVP scoping to multi-tenant cloud platforms, subscriptions, and scalable APIs.",
+      tags: ["MVP Architecture", "Multi-Tenant", "API Design", "Cloud Scaling", "Role Governance"],
+      route: "services/saas-development",
     },
     {
       id: "cloud-hosting-domain",
@@ -363,8 +386,8 @@ export const siteConfig = {
       icon: "cloud",
       description:
         "Reliable cloud deployment, domain provisioning, SSL certification, DNS configuration, and automated CI/CD infrastructure.",
-      tags: ["AWS & Cloud Setup", "Domain & DNS", "SSL Certificates", "Docker CI/CD", "High Availability"],
-      route: "solutions",
+      tags: ["Cloud Setup", "Domain & DNS", "SSL Certificates", "Docker CI/CD", "High Availability"],
+      route: "services/it-consulting-support",
     },
     {
       id: "cybersecurity",
@@ -374,30 +397,30 @@ export const siteConfig = {
       icon: "shield",
       description:
         "Proactive vulnerability audits, data protection, access governance, threat mitigation, and code security safeguarding.",
-      tags: ["Security Audits", "Data Encryption", "Access Governance", "Vulnerability Scans", "Compliance"],
-      route: "solutions",
+      tags: ["Security Audits", "Data Encryption", "Access Governance", "Vulnerability Scans", "Hardening"],
+      route: "services/it-consulting-support",
     },
     {
-      id: "it-support-maintanance",
+      id: "it-support-maintenance",
       number: "09",
-      title: "IT Support & Maintanance",
-      badge: "24/7 Operations",
+      title: "IT Consulting & Maintenance",
+      badge: "Advisory & Care",
       icon: "support",
       description:
-        "Continuous monitoring, rapid bug fixing, regular software patching, disaster backups, and guaranteed SLA response times.",
-      tags: ["24/7 Monitoring", "Software Patching", "Rapid Bug Fixes", "Backups & Recovery", "SLA Support"],
-      route: "solutions",
+        "IT consulting in Kisumu and nationwide alongside continuous monitoring, bug fixes, software patching, backups, and technical support.",
+      tags: ["IT Consulting", "Software Patching", "Rapid Bug Fixes", "Backups & Recovery", "Monitoring"],
+      route: "services/it-consulting-support",
     },
     {
       id: "data-analysis",
       number: "10",
-      title: "Data & Analysis",
-      badge: "Business Intelligence",
+      title: "Backend, APIs & Analytics",
+      badge: "APIs & Reporting",
       icon: "chart",
       description:
-        "Automated ETL pipelines, data modeling, custom executive dashboards, and actionable quantitative business intelligence.",
-      tags: ["Business Intelligence", "Analytics Dashboards", "ETL Pipelines", "Data Modeling", "Reporting Engines"],
-      route: "solutions",
+        "Robust REST APIs, database modeling, third-party integrations, executive dashboards, and quantitative operational reporting.",
+      tags: ["REST APIs", "PostgreSQL", "Dashboards", "Data Modeling", "Reporting Engines"],
+      route: "services/custom-software-development",
     },
   ],
 
@@ -537,7 +560,7 @@ export const siteConfig = {
   team: {
     title: "Our Team",
     description:
-      "Azzmar is a software team founded by five co-founders based in Nairobi and Kisumu, Kenya, and open to remote work.",
+      "AZZMAR is a software engineering team founded by five co-founders based in Kisumu and Nairobi, Kenya, and open to remote work.",
     members: [
       {
         name: "Michael Clay",
@@ -551,7 +574,7 @@ export const siteConfig = {
         links: {
           github: "https://github.com/AFRINIT-TECH",
           linkedin: "",
-          email: "contact@afrinit.com",
+          email: "afrinit.tech@gmail.com",
         },
       },
       {
@@ -565,7 +588,7 @@ export const siteConfig = {
         links: {
           github: "https://github.com/AFRINIT-TECH",
           linkedin: "",
-          email: "contact@afrinit.com",
+          email: "afrinit.tech@gmail.com",
         },
       },
       {
@@ -580,7 +603,7 @@ export const siteConfig = {
         links: {
           github: "https://github.com/AFRINIT-TECH",
           linkedin: "",
-          email: "contact@afrinit.com",
+          email: "afrinit.tech@gmail.com",
         },
       },
       {
@@ -594,7 +617,7 @@ export const siteConfig = {
         links: {
           github: "https://github.com/AFRINIT-TECH",
           linkedin: "",
-          email: "contact@afrinit.com",
+          email: "afrinit.tech@gmail.com",
         },
       },
       {
@@ -608,7 +631,7 @@ export const siteConfig = {
         links: {
           github: "https://github.com/AFRINIT-TECH",
           linkedin: "",
-          email: "contact@afrinit.com",
+          email: "afrinit.tech@gmail.com",
         },
       },
     ],
@@ -776,19 +799,19 @@ export const siteConfig = {
       "Clear answers to common questions about who we are, what we build, and how we work.",
     questions: [
       {
-        question: "Who is Azzmar?",
+        question: "Who is AZZMAR?",
         answer:
-          "Azzmar is a software team founded by five co-founders: Michael Clay, Mercy Moraa, Valentine Awili, Millicent Adhiambo, and Grace Nyaboke. We are based in Nairobi and Kisumu, Kenya, and are open to remote work.",
+          "AZZMAR is a software development company founded by five co-founders: Michael Clay, Mercy Moraa, Valentine Awili, Millicent Adhiambo, and Grace Nyaboke. We are based in Kisumu and Nairobi, Kenya, and collaborate with clients remotely worldwide.",
       },
       {
         question: "What kinds of software do you build?",
         answer:
-          "We build custom web applications, business and management systems, backend services, and APIs, as well as UI/UX design and ongoing maintenance.",
+          "We provide website design and development, custom software development, web application development, mobile app development, SaaS development, UI/UX design, and IT consulting and support.",
       },
       {
         question: "How many products has the team shipped?",
         answer:
-          "Collectively, our co-founders and team have shipped more than 20 software products.",
+          "Collectively, our co-founders and engineering team have shipped more than 20 software products.",
       },
       {
         question: "Do we own the intellectual property and code you develop?",
@@ -803,17 +826,17 @@ export const siteConfig = {
       {
         question: "Where are you located and do you work remotely?",
         answer:
-          "We are based in Nairobi and Kisumu, Kenya, and we work with clients both locally and remotely across time zones.",
+          "We are based in Kisumu and Nairobi, Kenya, serving businesses across Kisumu County, Western Kenya, and Nairobi as well as remote clients across time zones.",
       },
     ],
   },
 
   contact: {
-    title: "Get in touch",
+    title: "Get in touch with AZZMAR",
     description:
-      "Have a software project, operational challenge, or idea you'd like to discuss? Reach out and we will get back to you promptly.",
-    email: "contact@afrinit.com",
-    emailLabel: "contact@afrinit.com",
+      "Have a software project, website redesign, or IT consulting inquiry in Kisumu, Nairobi, or remotely? Reach out and our co-founders will respond promptly.",
+    email: "afrinit.tech@gmail.com",
+    emailLabel: "afrinit.tech@gmail.com",
     responseTime: "We reply promptly on business days",
     formFields: [
       { name: "name", label: "Your name", type: "text", placeholder: "e.g. Jane Doe" },
@@ -829,11 +852,13 @@ export const siteConfig = {
         label: "Project Category",
         type: "select",
         options: [
-          "Custom Web Applications",
-          "Business & Management Systems",
-          "Backend & APIs",
+          "Website Design and Development",
+          "Custom Software Development",
+          "Web Application Development",
+          "Mobile App Development",
+          "SaaS Development",
           "UI/UX Design",
-          "Ongoing Maintenance",
+          "IT Consulting and Support",
           "General Inquiry",
         ],
       },
@@ -847,30 +872,30 @@ export const siteConfig = {
     submitLabel: "Send inquiry",
     hubs: [
       {
-        city: "Nairobi",
-        region: "Kenya",
-        description: "Available for meetings and collaboration in Nairobi.",
+        city: "Kisumu",
+        region: "Kisumu County, Kenya",
+        description: "Software development, website design, and IT consulting across Kisumu and Western Kenya.",
       },
       {
-        city: "Kisumu",
+        city: "Nairobi",
         region: "Kenya",
-        description: "Available for meetings and collaboration in Kisumu.",
+        description: "Available for project scoping, engineering collaboration, and meetings in Nairobi.",
       },
       {
         city: "Remote",
         region: "Worldwide",
-        description: "Fully set up for remote collaboration across time zones.",
+        description: "Fully set up for remote software delivery across time zones.",
       },
     ],
   },
 
   footer: {
     brand: "azzmar",
-    tagline: "Software engineered by five co-founders in Kenya.",
-    email: "contact@afrinit.com",
+    tagline: "Software engineered by five co-founders in Kisumu & Nairobi, Kenya.",
+    email: "afrinit.tech@gmail.com",
     quickLinks: [
-      { label: "About Azzmar", page: "about" },
-      { label: "What We Do", page: "solutions" },
+      { label: "About AZZMAR", page: "about" },
+      { label: "Services & Solutions", page: "solutions" },
       { label: "Work", page: "projects" },
       { label: "Partners", page: "partners" },
       { label: "Impact", page: "impact" },
@@ -880,15 +905,18 @@ export const siteConfig = {
       { label: "Contact", page: "contact" },
     ],
     servicesList: [
-      "Custom Web Applications",
-      "Business & Management Systems",
-      "Backend & APIs",
-      "UI/UX Design",
-      "Ongoing Maintenance",
+      { label: "Website Design & Development", page: "services/website-design-development" },
+      { label: "Custom Software Development", page: "services/custom-software-development" },
+      { label: "Web Application Development", page: "services/web-application-development" },
+      { label: "Mobile App Development", page: "services/mobile-app-development" },
+      { label: "SaaS Development", page: "services/saas-development" },
+      { label: "UI/UX Design", page: "services/ui-ux-design" },
+      { label: "IT Consulting & Support", page: "services/it-consulting-support" },
     ],
     socialLinks: [
       { label: "GitHub", href: "https://github.com/AFRINIT-TECH" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/company/afrinit/" },
     ],
-    copyright: "© 2026 Azzmar. All rights reserved.",
+    copyright: "© 2026 AZZMAR. All rights reserved.",
   },
 };

@@ -6,7 +6,7 @@ export const Logo = ({ className = "", showWordmark = true, variant = "default" 
   return (
     <div
       className={`inline-flex items-center select-none ${className}`}
-      aria-label="Azzmar"
+      aria-label="AZZMAR"
     >
       <div
         className={`relative flex ${
@@ -19,7 +19,10 @@ export const Logo = ({ className = "", showWordmark = true, variant = "default" 
       >
         <img
           src={logoImg}
-          alt="Azzmar"
+          alt="AZZMAR logo"
+          width={showWordmark ? 144 : 44}
+          height={44}
+          decoding="async"
           className={`h-full w-full object-cover object-center ${
             isWhite ? "" : "mix-blend-multiply"
           }`}

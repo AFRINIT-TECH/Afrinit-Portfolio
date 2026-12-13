@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { siteConfig } from "@/content/site";
+import { AppLink } from "@/components/ui/AppLink";
 
-export const Contact = () => {
+export const Contact = ({ onNavigate }) => {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -26,14 +27,14 @@ export const Contact = () => {
       {/* 1. Contact Hero */}
       <section className="relative min-h-[45vh] w-full px-5 pt-16 pb-12 sm:px-8 lg:px-14 lg:pt-24 lg:pb-16">
         <div className="w-full">
-          <div className="viewport-animation mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#6d001a]">
+          <div className="mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#6d001a]">
             <span className="h-px w-9 bg-[#6d001a]" />
-            Contact • Get In Touch
+            Contact • Kisumu &amp; Nairobi, Kenya
           </div>
-          <h1 className="viewport-animation delay-100 font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl text-black max-w-5xl">
+          <h1 className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl text-black max-w-5xl">
             {siteConfig.contact.title}
           </h1>
-          <p className="viewport-animation delay-200 mt-8 max-w-3xl text-lg sm:text-xl leading-relaxed text-[#454545]">
+          <p className="mt-8 max-w-3xl text-lg sm:text-xl leading-relaxed text-[#454545]">
             {siteConfig.contact.description}
           </p>
         </div>
@@ -43,7 +44,8 @@ export const Contact = () => {
       <section className="relative w-full px-5 py-8 sm:px-8 lg:px-14">
         <div className="w-full grid gap-8 sm:gap-12 lg:grid-cols-[1.3fr_1fr] items-start">
           {/* Left: Project Request Form */}
-          <div className="viewport-animation rounded-3xl border border-black/10 bg-white p-6 sm:p-12 shadow-sm">
+          <div className="rounded-3xl border border-black/10 bg-white p-6 sm:p-12 shadow-sm">
+            <h2 className="sr-only">Send a Project Inquiry to AZZMAR</h2>
             {formSubmitted ? (
               <div className="py-12 sm:py-16 text-center">
                 <div className="mx-auto flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 mb-6 shadow-sm">
@@ -143,11 +145,21 @@ export const Contact = () => {
                 Direct Contact
               </span>
               <h2 className="font-display mt-5 text-2xl sm:text-3xl font-extrabold text-white">
-                Azzmar Software Team
+                AZZMAR Software Team
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-white/70">
-                Founded by five co-founders based in Nairobi and Kisumu, Kenya, and open to remote work.
+                Founded by five co-founders based in Kisumu and Nairobi, Kenya, and open to remote work worldwide.
               </p>
+
+              <div className="mt-6">
+                <AppLink
+                  to="quote"
+                  onNavigate={onNavigate}
+                  className="inline-flex items-center gap-2 text-xs font-bold text-white underline decoration-[#6d001a] underline-offset-4 hover:text-white/80"
+                >
+                  Prefer a structured project estimate? Request a Quote →
+                </AppLink>
+              </div>
 
               <div className="mt-8 rounded-2xl bg-white/10 p-5 border border-white/10">
                 <p className="text-[11px] font-bold uppercase tracking-widest text-white/80">
