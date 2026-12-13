@@ -1,15 +1,21 @@
-import { useState } from "react";
+import { Suspense, lazy, useState } from "react";
 import { siteConfig } from "@/content/site";
-import { MerchShowcase3D } from "@/components/ui/MerchShowcase3D";
+import { AppLink } from "@/components/ui/AppLink";
+
+const LazyMerchShowcase3D = lazy(() =>
+  import("@/components/ui/MerchShowcase3D").then((mod) => ({
+    default: mod.MerchShowcase3D,
+  }))
+);
 
 const merchItems = [
   {
     src: "/partners/azzmar-hoodie.png",
-    alt: "Azzmar official studio hoodie merchandise",
+    alt: "AZZMAR official studio hoodie merchandise",
   },
   {
     src: "/partners/azzmar-tote.png",
-    alt: "Azzmar official canvas tote bag merchandise",
+    alt: "AZZMAR official canvas tote bag merchandise",
   },
 ];
 
@@ -42,7 +48,7 @@ export const Partners = ({ onNavigate }) => {
       page: "solutions",
       pageLabel: "Explore technology solutions",
       description:
-        "Embed Azzmar as your dedicated engineering arm for mission-critical web platforms, custom ERP & CRM systems, resilient backend APIs, and cloud infrastructure.",
+        "Embed AZZMAR as your dedicated engineering arm for mission-critical web platforms, custom ERP & CRM systems, resilient backend APIs, and cloud infrastructure.",
     },
     {
       number: "03",
@@ -125,13 +131,13 @@ export const Partners = ({ onNavigate }) => {
           {/* Left Column: Editorial Headline & Narrative */}
           <div className="relative z-10 flex flex-col justify-center">
             {/* Eyebrow with decorative rule line */}
-            <div className="viewport-animation mb-6 sm:mb-8 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#6d001a]">
+            <div className="mb-6 sm:mb-8 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#6d001a]">
               <span className="h-px w-8 bg-[#6d001a]" />
               Better, together • Partnerships
             </div>
 
             {/* Giant Editorial Heading */}
-            <h1 className="viewport-animation delay-100 font-display text-[clamp(2.3rem,6.5vw,6.5rem)] font-extrabold leading-[0.92] tracking-[-0.05em] text-black break-words">
+            <h1 className="font-display text-[clamp(2.3rem,6.5vw,6.5rem)] font-extrabold leading-[0.92] tracking-[-0.05em] text-black break-words">
               Let's build <br />
               something{" "}
               <span className="italic font-normal text-[#6d001a]">
@@ -140,7 +146,7 @@ export const Partners = ({ onNavigate }) => {
             </h1>
 
             {/* Narrative & Action Link */}
-            <div className="viewport-animation delay-200 mt-8 sm:mt-10 flex flex-col gap-6 sm:gap-8 md:flex-row md:items-end md:justify-between lg:pr-10">
+            <div className="mt-8 sm:mt-10 flex flex-col gap-6 sm:gap-8 md:flex-row md:items-end md:justify-between lg:pr-10">
               <p className="max-w-[480px] text-base sm:text-lg leading-relaxed text-[#454545]">
                 We partner with ambitious enterprises, pioneering founders, and
                 purpose-led organizations across Africa to engineer digital
@@ -171,10 +177,24 @@ export const Partners = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* Right Column: 3D Azzmar Merchandise Showcase */}
-          <div className="viewport-animation delay-300 relative w-full flex justify-center lg:justify-end">
+          {/* Right Column: 3D AZZMAR Merchandise Showcase */}
+          <div className="relative w-full flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[380px] sm:max-w-[460px] lg:max-w-[520px] aspect-[4/5] mx-auto overflow-hidden">
-              <MerchShowcase3D items={merchItems} />
+              <Suspense
+                fallback={
+                  <img
+                    src={merchItems[0].src}
+                    alt={merchItems[0].alt}
+                    width={520}
+                    height={650}
+                    loading="eager"
+                    decoding="async"
+                    className="h-full w-full object-contain object-center select-none"
+                  />
+                }
+              >
+                <LazyMerchShowcase3D items={merchItems} />
+              </Suspense>
             </div>
           </div>
         </div>
@@ -236,14 +256,14 @@ export const Partners = ({ onNavigate }) => {
                     <span className="inline-block text-[11px] font-semibold text-[#6d001a] uppercase tracking-wider bg-[#6d001a]/10 px-2.5 py-0.5 rounded-full">
                       {track.tag}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate && onNavigate(track.page)}
+                    <AppLink
+                      to={track.page}
+                      onNavigate={onNavigate}
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-[#6d001a] hover:text-black transition-colors cursor-pointer ml-1"
                     >
                       {track.pageLabel}
                       <span>→</span>
-                    </button>
+                    </AppLink>
                   </div>
                 </div>
 
@@ -272,11 +292,11 @@ export const Partners = ({ onNavigate }) => {
         <div className="mx-auto grid max-w-[1330px] gap-12 lg:gap-14 lg:grid-cols-[0.75fr_1.25fr] items-center">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#6d001a]">
-              Why Azzmar
+              Why AZZMAR
             </p>
             <p className="mt-6 max-w-sm text-sm sm:text-base leading-relaxed text-[#454545]">
               We are an independent, founder-led software studio founded by five
-              co-founders across Nairobi and Kisumu. That means direct access to
+              co-founders across Kisumu and Nairobi. That means direct access to
               senior engineers, honest communication, and the agility to adapt
               as your technology needs evolve.
             </p>
@@ -299,9 +319,9 @@ export const Partners = ({ onNavigate }) => {
 
           <div className="border-l-0 lg:border-l border-black/15 lg:pl-12">
             <blockquote className="font-display text-[clamp(1.5rem,3.5vw,3.2rem)] font-extrabold leading-[1.08] tracking-tight text-black">
-              "Azzmar didn't just write code—they understood our operational
+              &ldquo;AZZMAR didn&apos;t just write code—they understood our operational
               realities on the ground and engineered software our team relies on
-              every single day."
+              every single day.&rdquo;
             </blockquote>
 
             <div className="mt-8 sm:mt-10 flex items-center gap-4">
