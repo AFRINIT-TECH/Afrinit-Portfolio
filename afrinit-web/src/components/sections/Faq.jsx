@@ -1,12 +1,13 @@
 import { useState, useMemo } from "react";
 import { siteConfig } from "@/content/site";
+import { Button } from "@/components/ui/Button";
 
 export const Faq = ({ onNavigate }) => {
   const [openIndex, setOpenIndex] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
 
-  const categories = ["All", "About Azzmar", "Services & IP", "Collaboration"];
+  const categories = ["All", "About AZZMAR", "Services & IP", "Collaboration"];
 
   // Filter questions based on search and category
   const filteredQuestions = useMemo(() => {
@@ -17,7 +18,7 @@ export const Faq = ({ onNavigate }) => {
 
       if (!matchesSearch) return false;
       if (selectedCategory === "All") return true;
-      if (selectedCategory === "About Azzmar") return idx < 3;
+      if (selectedCategory === "About AZZMAR") return idx < 3;
       if (selectedCategory === "Services & IP") return idx === 1 || idx === 3;
       return idx >= 4;
     });
@@ -28,25 +29,26 @@ export const Faq = ({ onNavigate }) => {
       {/* 1. FAQ Hero */}
       <section className="relative min-h-[45vh] w-full px-5 pt-16 pb-12 sm:px-8 lg:px-14 lg:pt-24 lg:pb-16">
         <div className="mx-auto max-w-4xl text-center">
-          <div className="viewport-animation mb-6 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#6d001a]">
+          <div className="mb-6 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#6d001a]">
             <span className="h-px w-9 bg-[#6d001a]" />
-            Knowledge Base • Common Inquiries
+            Knowledge Base • Kisumu &amp; Kenya
             <span className="h-px w-9 bg-[#6d001a]" />
           </div>
-          <h1 className="viewport-animation delay-100 font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl text-black">
+          <h1 className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl text-black">
             {siteConfig.faq.title}
           </h1>
-          <p className="viewport-animation delay-200 mt-6 max-w-2xl mx-auto text-lg leading-relaxed text-[#454545]">
+          <p className="mt-6 max-w-2xl mx-auto text-lg leading-relaxed text-[#454545]">
             {siteConfig.faq.description}
           </p>
 
           {/* Search Bar */}
-          <div className="viewport-animation delay-300 mt-10 max-w-xl mx-auto relative">
+          <div className="mt-10 max-w-xl mx-auto relative">
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by keyword (e.g., code ownership, services, team)..."
+              placeholder="Search by keyword (e.g., code ownership, services, Kisumu)..."
+              aria-label="Search frequently asked questions"
               className="w-full rounded-full border border-black/20 bg-white px-6 py-4 pl-12 text-base sm:text-sm text-black placeholder:text-black/60 shadow-sm transition-all focus:border-[#6d001a] focus:outline-none focus:ring-2 focus:ring-[#6d001a]/20"
             />
             <svg
@@ -55,13 +57,15 @@ export const Faq = ({ onNavigate }) => {
               viewBox="0 0 24 24"
               stroke="currentColor"
               strokeWidth="2.5"
+              aria-hidden="true"
             >
               <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
             {searchQuery && (
               <button
+                type="button"
                 onClick={() => setSearchQuery("")}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-[#454545] hover:text-black"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-[#454545] hover:text-black cursor-pointer"
               >
                 Clear
               </button>
@@ -69,10 +73,11 @@ export const Faq = ({ onNavigate }) => {
           </div>
 
           {/* Category Filter Pills */}
-          <div className="viewport-animation delay-400 mt-6 flex flex-wrap justify-center gap-2">
+          <div className="mt-6 flex flex-wrap justify-center gap-2">
             {categories.map((cat) => (
               <button
                 key={cat}
+                type="button"
                 onClick={() => setSelectedCategory(cat)}
                 className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                   selectedCategory === cat
@@ -88,21 +93,22 @@ export const Faq = ({ onNavigate }) => {
       </section>
 
       {/* 2. FAQ Accordion Grid */}
-      <section className="relative w-full px-5 py-8 sm:px-8 lg:px-14">
+      <section className="relative w-full px-5 py-8 pb-20 sm:px-8 lg:px-14">
         <div className="mx-auto max-w-4xl space-y-4">
           {filteredQuestions.map((item, index) => (
             <div
               key={index}
-              className={`viewport-animation delay-${((index % 4) + 1) * 75} card-nerd rounded-3xl border border-black/10 bg-white shadow-sm overflow-hidden`}
+              className="card-nerd rounded-3xl border border-black/10 bg-white shadow-sm overflow-hidden"
             >
               <button
+                type="button"
                 onClick={() => setOpenIndex(openIndex === index ? null : index)}
                 className="w-full flex items-center justify-between p-5 sm:p-8 text-left cursor-pointer"
                 aria-expanded={openIndex === index}
               >
-                <span className="font-display text-base sm:text-xl font-bold text-black pr-4 sm:pr-6">
+                <h2 className="font-display text-base sm:text-xl font-bold text-black pr-4 sm:pr-6">
                   {item.question}
-                </span>
+                </h2>
                 <span className="flex h-8 w-8 sm:h-9 sm:w-9 flex-shrink-0 items-center justify-center rounded-full bg-[#6d001a]/10 text-[#6d001a]">
                   <svg
                     className={`h-4 w-4 transition-transform duration-300 ${
@@ -112,6 +118,7 @@ export const Faq = ({ onNavigate }) => {
                     viewBox="0 0 24 24"
                     stroke="currentColor"
                     strokeWidth="2.5"
+                    aria-hidden="true"
                   >
                     <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                   </svg>
@@ -133,8 +140,9 @@ export const Faq = ({ onNavigate }) => {
 
           {filteredQuestions.length === 0 && (
             <div className="py-16 text-center text-[#454545]">
-              <p className="text-base font-semibold">No questions found matching "{searchQuery}"</p>
+              <p className="text-base font-semibold">No questions found matching &ldquo;{searchQuery}&rdquo;</p>
               <button
+                type="button"
                 onClick={() => {
                   setSearchQuery("");
                   setSelectedCategory("All");
@@ -145,6 +153,24 @@ export const Faq = ({ onNavigate }) => {
               </button>
             </div>
           )}
+
+          {/* Bottom CTA */}
+          <div className="mt-12 rounded-3xl border border-black/10 bg-[#fafafa] p-8 text-center">
+            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-black">
+              Still have questions about a website or software project?
+            </h2>
+            <p className="mt-2 text-sm text-[#454545]">
+              Speak directly with our co-founders in Kisumu or Nairobi, or request a tailored quote.
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <Button variant="primary" size="md" to="contact" onNavigate={onNavigate}>
+                Contact Us →
+              </Button>
+              <Button variant="secondary" size="md" to="quote" onNavigate={onNavigate}>
+                Request a Quote
+              </Button>
+            </div>
+          </div>
         </div>
       </section>
     </div>
