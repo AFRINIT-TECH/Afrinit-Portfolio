@@ -228,7 +228,7 @@ function buildOrganizationSchema(siteUrl) {
       url: `${siteUrl}/logo.jpg`,
     },
     email: "mailto:afrinit.tech@gmail.com",
-    sameAs: ["https://github.com/AFRINIT-TECH"],
+    sameAs: ["https://github.com/AFRINIT-TECH", "https://www.linkedin.com/company/afrinit/"],
     address: {
       "@type": "PostalAddress",
       addressLocality: "Kisumu",
@@ -266,7 +266,7 @@ function buildLocalBusinessSchema(siteUrl) {
     url: siteUrl,
     image: `${siteUrl}/logo.jpg`,
     email: "mailto:afrinit.tech@gmail.com",
-    sameAs: ["https://github.com/AFRINIT-TECH"],
+    sameAs: ["https://github.com/AFRINIT-TECH", "https://www.linkedin.com/company/afrinit/"],
     address: {
       "@type": "PostalAddress",
       addressLocality: "Kisumu",
