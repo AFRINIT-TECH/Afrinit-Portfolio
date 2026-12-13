@@ -1,39 +1,27 @@
-import { Suspense, lazy, useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Header, Footer } from "@/components/layout";
 import { AdminSessionConsent } from "@/components/layout/AdminSessionConsent";
 import { CookieConsent } from "@/components/layout/CookieConsent";
 import { Loader } from "@/components/ui/Loader";
 import { siteConfig } from "@/content/site";
-import { Hero } from "@/components/sections/Hero";
+import { AdminPage } from "@/components/pages/AdminPage";
 import {
-  ROUTE_ALIASES,
-  applyRouteSeo,
-  resolveRouteFromPath,
-} from "@/lib/seo";
-import { initAnalytics, trackPageView } from "@/lib/analytics";
-
-const About = lazy(() => import("@/components/sections/About"));
-const Solutions = lazy(() => import("@/components/sections/Solutions"));
-const ServiceDetail = lazy(() => import("@/components/sections/ServiceDetail"));
-const Impact = lazy(() => import("@/components/sections/Impact"));
-const Team = lazy(() => import("@/components/sections/Team"));
-const Contact = lazy(() => import("@/components/sections/Contact"));
-const Projects = lazy(() => import("@/components/sections/Projects"));
-const Faq = lazy(() => import("@/components/sections/Faq"));
-const Partners = lazy(() => import("@/components/sections/Partners"));
-const Quote = lazy(() => import("@/components/sections/Quote"));
-const AdminPage = lazy(() =>
-  import("@/components/pages/AdminPage").then((mod) => ({
-    default: mod.AdminPage,
-  }))
-);
-const NotFound = lazy(() => import("@/components/pages/NotFound"));
+  Hero,
+  About,
+  Solutions,
+  Impact,
+  Team,
+  Contact,
+  Projects,
+  Faq,
+  Partners,
+  Quote,
+} from "@/components/sections";
 
 const PAGE_COMPONENTS = {
   home: Hero,
   about: About,
   solutions: Solutions,
-  service: ServiceDetail,
   impact: Impact,
   team: Team,
   contact: Contact,
@@ -42,74 +30,32 @@ const PAGE_COMPONENTS = {
   partners: Partners,
   quote: Quote,
   admin: AdminPage,
-  "not-found": NotFound,
+  // Backwards compatibility alias
+  people: Team,
 };
 
-const PAGE_LOAD_DELAY_MS = 100;
+const PAGE_LOAD_DELAY_MS = 350;
 
-const parseRouteState = (pathname) => {
-  const clean = (pathname || "/").replace(/^\/+|\/+$/g, "");
-  if (clean && ROUTE_ALIASES[clean]) {
-    return {
-      ...resolveRouteFromPath(ROUTE_ALIASES[clean]),
-      aliasedFrom: clean,
-    };
-  }
-  return {
-    ...resolveRouteFromPath(pathname),
-    aliasedFrom: null,
-  };
-};
-
-const resolveTargetToRoute = (target) => {
-  if (!target || target === "home" || target === "/") {
-    return { routeKey: "home", serviceSlug: null, path: "/" };
-  }
-  const clean = target.replace(/^\/+|\/+$/g, "");
-  if (ROUTE_ALIASES[clean]) {
-    const resolved = resolveRouteFromPath(ROUTE_ALIASES[clean]);
-    return {
-      routeKey: resolved.routeKey,
-      serviceSlug: resolved.serviceSlug,
-      path: resolved.canonicalPath || "/",
-    };
-  }
-  const resolved = resolveRouteFromPath(`/${clean}`);
-  return {
-    routeKey: resolved.routeKey,
-    serviceSlug: resolved.serviceSlug,
-    path: resolved.canonicalPath || `/${clean}`,
-  };
-};
-
-const getInitialRoute = () => {
-  if (typeof window === "undefined") {
-    return { routeKey: "home", serviceSlug: null, canonicalPath: "/" };
-  }
-  return parseRouteState(window.location.pathname);
+const getInitialPage = () => {
+  if (typeof window === "undefined") return "home";
+  const path = window.location.pathname.replace(/^\/+|\/+$/g, "");
+  if (!path) return "home";
+  if (path === "people") return "team";
+  if (path === "get-a-quote") return "quote";
+  if (PAGE_COMPONENTS[path]) return path;
+  return "home";
 };
 
 function App() {
-  const [routeState, setRouteState] = useState(getInitialRoute);
+  const [currentPage, setCurrentPage] = useState(getInitialPage);
   const [navParams, setNavParams] = useState(null);
   const [isPageLoading, setIsPageLoading] = useState(false);
-  const routeRef = useRef(routeState);
+  const currentPageRef = useRef(currentPage);
   const navTimerRef = useRef(null);
 
   useEffect(() => {
-    routeRef.current = routeState;
-  }, [routeState]);
-
-  useEffect(() => {
-    initAnalytics();
-  }, []);
-
-  useEffect(() => {
-    applyRouteSeo(routeState.routeKey, routeState.serviceSlug);
-    if (typeof window !== "undefined") {
-      trackPageView(window.location.pathname, document.title);
-    }
-  }, [routeState.routeKey, routeState.serviceSlug]);
+    currentPageRef.current = currentPage;
+  }, [currentPage]);
 
   useEffect(() => {
     return () => {
@@ -119,18 +65,18 @@ function App() {
     };
   }, []);
 
-  const transitionToRoute = useCallback((nextRoute, { pushHistory, targetPath }) => {
+  const transitionToPage = useCallback((targetPage, { pushHistory }) => {
     if (navTimerRef.current) {
       clearTimeout(navTimerRef.current);
     }
     setIsPageLoading(true);
     navTimerRef.current = setTimeout(() => {
-      setRouteState(nextRoute);
-      if (pushHistory && typeof window !== "undefined") {
+      setCurrentPage(targetPage);
+      if (pushHistory) {
         history.pushState(
-          { routeKey: nextRoute.routeKey, serviceSlug: nextRoute.serviceSlug },
+          { page: targetPage },
           "",
-          targetPath
+          "/" + (targetPage === "home" ? "" : targetPage)
         );
       }
       window.scrollTo(0, 0);
@@ -139,39 +85,26 @@ function App() {
     }, PAGE_LOAD_DELAY_MS);
   }, []);
 
-  // Handle browser back/forward and initial canonical URL sync (without overwriting 404 paths)
+  // Handle browser back/forward and initial URL sync
   useEffect(() => {
-    const initial = getInitialRoute();
-    if (initial.aliasedFrom && initial.canonicalPath) {
-      history.replaceState(
-        { routeKey: initial.routeKey, serviceSlug: initial.serviceSlug },
-        "",
-        initial.canonicalPath
-      );
-    } else {
-      history.replaceState(
-        { routeKey: initial.routeKey, serviceSlug: initial.serviceSlug },
-        "",
-        window.location.pathname || "/"
-      );
-    }
+    const initial = getInitialPage();
+    history.replaceState(
+      { page: initial },
+      "",
+      "/" + (initial === "home" ? "" : initial)
+    );
 
-    const handlePopState = () => {
-      const next = getInitialRoute();
-      if (
-        next.routeKey !== routeRef.current.routeKey ||
-        next.serviceSlug !== routeRef.current.serviceSlug
-      ) {
-        transitionToRoute(next, {
-          pushHistory: false,
-          targetPath: window.location.pathname || "/",
-        });
+    const handlePopState = (event) => {
+      const rawPage = event.state?.page || getInitialPage();
+      const targetPage = rawPage === "people" ? "team" : rawPage;
+      if (targetPage !== currentPageRef.current) {
+        transitionToPage(targetPage, { pushHistory: false });
       }
     };
 
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
-  }, [transitionToRoute]);
+  }, [transitionToPage]);
 
   // Initialize viewport scroll animations
   useEffect(() => {
@@ -192,43 +125,34 @@ function App() {
 
       const elements = document.querySelectorAll(".viewport-animation");
       elements.forEach((el) => observer.observe(el));
-    }, 40);
+    }, 60);
 
     return () => {
       clearTimeout(timeout);
       observer?.disconnect();
     };
-  }, [routeState.routeKey, routeState.serviceSlug, isPageLoading]);
+  }, [currentPage, isPageLoading]);
 
-  const navigateTo = (target, params = null) => {
-    const next = resolveTargetToRoute(target);
+  const navigateTo = (page, params = null) => {
+    // Normalise any legacy "people" call to "team"
+    const targetPage = page === "people" ? "team" : page;
     setNavParams(params);
-    if (
-      next.routeKey === routeRef.current.routeKey &&
-      next.serviceSlug === routeRef.current.serviceSlug
-    ) {
+    if (targetPage === currentPageRef.current) {
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
-    transitionToRoute(
-      {
-        routeKey: next.routeKey,
-        serviceSlug: next.serviceSlug,
-        canonicalPath: next.path,
-      },
-      { pushHistory: true, targetPath: next.path }
-    );
+    transitionToPage(targetPage, { pushHistory: true });
   };
 
-  const PageComponent = PAGE_COMPONENTS[routeState.routeKey] || NotFound;
-  const isAdminPage = routeState.routeKey === "admin";
+  const PageComponent = PAGE_COMPONENTS[currentPage] || Hero;
+  const isAdminPage = currentPage === "admin";
   const headerSpacerHeight = siteConfig.maintenanceBanner?.enabled
     ? "h-[116px] sm:h-[120px]"
     : "h-[79px]";
 
   return (
     <div className="min-h-screen bg-white font-body text-black antialiased flex flex-col selection:bg-[#6d001a] selection:text-white">
-      <Header currentPage={routeState.routeKey} onNavigate={navigateTo} />
+      <Header currentPage={currentPage} onNavigate={navigateTo} />
       <div
         aria-hidden="true"
         className={`shrink-0 ${headerSpacerHeight}`}
@@ -242,24 +166,12 @@ function App() {
             </div>
           ) : (
             <div className="page-view">
-              <Suspense
-                fallback={
-                  <div className="flex min-h-[65vh] w-full items-center justify-center bg-white">
-                    <Loader />
-                  </div>
-                }
-              >
-                <PageComponent
-                  onNavigate={navigateTo}
-                  navParams={navParams}
-                  serviceSlug={routeState.serviceSlug}
-                />
-              </Suspense>
+              <PageComponent onNavigate={navigateTo} navParams={navParams} />
             </div>
           )}
         </main>
       </div>
-      <Footer onNavigate={navigateTo} currentPage={routeState.routeKey} />
+      <Footer onNavigate={navigateTo} currentPage={currentPage} />
       {isAdminPage ? <AdminSessionConsent /> : <CookieConsent />}
     </div>
   );

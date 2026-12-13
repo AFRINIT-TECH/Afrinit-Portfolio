@@ -3,7 +3,6 @@ import {
   getPublicCookiePreference,
   savePublicCookiePreference,
 } from "@/lib/sessionApi";
-import { initAnalytics, isAnalyticsConfigured } from "@/lib/analytics";
 
 const getSavedPreference = () => {
   const preference = getPublicCookiePreference();
@@ -13,16 +12,12 @@ const getSavedPreference = () => {
 export const CookieConsent = () => {
   const [preference, setPreference] = useState(getSavedPreference);
   const [error, setError] = useState("");
-  const analyticsConfigured = isAnalyticsConfigured();
 
   const choosePreference = (choice) => {
     try {
       savePublicCookiePreference(choice);
       setPreference(choice);
       setError("");
-      if (choice === "accepted") {
-        initAnalytics();
-      }
     } catch (saveError) {
       setError(saveError.message);
     }
@@ -44,9 +39,9 @@ export const CookieConsent = () => {
           Cookie preferences
         </h2>
         <p className="mt-1 text-sm leading-relaxed text-[#454545]">
-          {analyticsConfigured
-            ? "Allow a first-party preference cookie and optional site analytics to help us understand search traffic and improve AZZMAR. If you reject, we will only remember your choice in browser storage."
-            : "Allow a first-party preference cookie to remember this choice. We do not use advertising cookies. If you reject, we will only remember your choice in browser storage."}
+          Allow a first-party preference cookie to remember this choice. We do
+          not use analytics or advertising cookies. If you reject, we will only
+          remember your choice in browser storage.
         </p>
         {error && (
           <p className="mt-2 text-sm font-medium text-[#6d001a]" role="alert">

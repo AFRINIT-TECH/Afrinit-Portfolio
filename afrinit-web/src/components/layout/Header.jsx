@@ -1,10 +1,9 @@
-import { useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import { siteConfig } from "@/content/site";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { MaintenanceBanner } from "./MaintenanceBanner";
 import { Button } from "@/components/ui/Button";
-import { AppLink } from "@/components/ui/AppLink";
 
 export const Header = ({ currentPage, onNavigate }) => {
   const headerRef = useRef(null);
@@ -24,7 +23,7 @@ export const Header = ({ currentPage, onNavigate }) => {
     return () => window.removeEventListener("resize", updateHeaderHeight);
   }, []);
 
-  const navItems = siteConfig.navigation.links || [];
+  const closeDropdown = () => {};
 
   return (
     <header
@@ -34,38 +33,126 @@ export const Header = ({ currentPage, onNavigate }) => {
       <MaintenanceBanner />
       <div className="flex h-[78px] w-full items-center justify-between px-5 sm:px-8 lg:px-14">
         {/* Brand Logo */}
-        <AppLink
-          to="home"
-          onNavigate={onNavigate}
-          aria-label="AZZMAR home"
+        <button
           className="flex items-center cursor-pointer transition-opacity hover:opacity-80 focus:outline-none"
+          aria-label="Azzmar home"
+          onClick={() => {
+            closeDropdown();
+            onNavigate("home");
+          }}
         >
           <Logo />
-        </AppLink>
+        </button>
 
         {/* Desktop Navigation */}
         <nav
           aria-label="Main Navigation"
           className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-medium text-black"
         >
-          {navItems.map((item) => {
-            const isActive =
-              currentPage === item.page ||
-              (item.page === "solutions" && currentPage === "service");
-            return (
-              <AppLink
-                key={item.page}
-                to={item.page}
-                onNavigate={onNavigate}
-                aria-current={isActive ? "page" : undefined}
-                className={`cursor-pointer transition-colors hover:text-[#6d001a] ${
-                  isActive ? "text-[#6d001a] font-bold" : "text-[#454545]"
-                }`}
-              >
-                {item.label}
-              </AppLink>
-            );
-          })}
+          {/* About us */}
+          <button
+            onClick={() => {
+              closeDropdown();
+              onNavigate("about");
+            }}
+            className={`cursor-pointer transition-colors hover:text-[#6d001a] ${
+              currentPage === "about"
+                ? "text-[#6d001a] font-bold"
+                : "text-[#454545]"
+            }`}
+          >
+            About
+          </button>
+
+          {/* What We Do */}
+          <button
+            onClick={() => {
+              closeDropdown();
+              onNavigate("solutions");
+            }}
+            className={`cursor-pointer transition-colors hover:text-[#6d001a] ${
+              currentPage === "solutions"
+                ? "text-[#6d001a] font-bold"
+                : "text-[#454545]"
+            }`}
+          >
+            What We Do
+          </button>
+
+          {/* Work (Projects) */}
+          <button
+            onClick={() => {
+              closeDropdown();
+              onNavigate("projects");
+            }}
+            className={`cursor-pointer transition-colors hover:text-[#6d001a] ${
+              currentPage === "projects"
+                ? "text-[#6d001a] font-bold"
+                : "text-[#454545]"
+            }`}
+          >
+            Work
+          </button>
+
+          {/* Partners */}
+          <button
+            onClick={() => {
+              closeDropdown();
+              onNavigate("partners");
+            }}
+            className={`cursor-pointer transition-colors hover:text-[#6d001a] ${
+              currentPage === "partners"
+                ? "text-[#6d001a] font-bold"
+                : "text-[#454545]"
+            }`}
+          >
+            Partners
+          </button>
+
+          {/* Impact */}
+          <button
+            onClick={() => {
+              closeDropdown();
+              onNavigate("impact");
+            }}
+            className={`cursor-pointer transition-colors hover:text-[#6d001a] ${
+              currentPage === "impact"
+                ? "text-[#6d001a] font-bold"
+                : "text-[#454545]"
+            }`}
+          >
+            Impact
+          </button>
+
+          {/* Our Team */}
+          <button
+            onClick={() => {
+              closeDropdown();
+              onNavigate("team");
+            }}
+            className={`cursor-pointer transition-colors hover:text-[#6d001a] ${
+              currentPage === "team"
+                ? "text-[#6d001a] font-bold"
+                : "text-[#454545]"
+            }`}
+          >
+            Our Team
+          </button>
+
+          {/* FAQ */}
+          <button
+            onClick={() => {
+              closeDropdown();
+              onNavigate("faq");
+            }}
+            className={`cursor-pointer transition-colors hover:text-[#6d001a] ${
+              currentPage === "faq"
+                ? "text-[#6d001a] font-bold"
+                : "text-[#454545]"
+            }`}
+          >
+            FAQ
+          </button>
         </nav>
 
         {/* CTA & Mobile Menu */}
@@ -74,8 +161,10 @@ export const Header = ({ currentPage, onNavigate }) => {
             <Button
               variant={currentPage === "quote" ? "dark" : "secondary"}
               size="md"
-              to="quote"
-              onNavigate={onNavigate}
+              onClick={() => {
+                closeDropdown();
+                onNavigate("quote");
+              }}
             >
               Request Quote
             </Button>
@@ -83,8 +172,10 @@ export const Header = ({ currentPage, onNavigate }) => {
               variant="primary"
               size="md"
               contentClassName="gap-2"
-              to={siteConfig.navigation.cta.page || "partners"}
-              onNavigate={onNavigate}
+              onClick={() => {
+                closeDropdown();
+                onNavigate(siteConfig.navigation.cta.page || "partners");
+              }}
             >
               {siteConfig.navigation.cta.label}
               <span className="transition-transform duration-200 group-hover:translate-x-0.5">

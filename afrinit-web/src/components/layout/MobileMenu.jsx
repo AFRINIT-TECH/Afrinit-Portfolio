@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { siteConfig } from "@/content/site";
 import { Button } from "@/components/ui/Button";
-import { AppLink } from "@/components/ui/AppLink";
 
 export const MobileMenu = ({ currentPage, onNavigate }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -50,8 +49,6 @@ export const MobileMenu = ({ currentPage, onNavigate }) => {
       document.removeEventListener("touchstart", handleClickOutside);
     };
   }, [isOpen]);
-
-  const navItems = siteConfig.navigation.links || [];
 
   return (
     <div className="lg:hidden relative">
@@ -102,28 +99,111 @@ export const MobileMenu = ({ currentPage, onNavigate }) => {
             aria-label="Mobile navigation dropdown"
             className="absolute right-0 top-[calc(100%+10px)] z-50 w-[min(380px,calc(100vw-32px))] max-h-[calc(100vh-100px)] overflow-y-auto rounded-3xl border border-black/12 bg-white p-4 shadow-2xl backdrop-blur-xl animate-dropdown overscroll-contain text-black"
           >
-            <nav className="flex flex-col space-y-1" aria-label="Mobile Navigation">
-              {navItems.map((item) => {
-                const isActive =
-                  currentPage === item.page ||
-                  (item.page === "solutions" && currentPage === "service");
-                return (
-                  <AppLink
-                    key={item.page}
-                    to={item.page}
-                    onNavigate={onNavigate}
-                    onClick={closeMenu}
-                    aria-current={isActive ? "page" : undefined}
-                    className={`flex items-center min-h-[42px] px-3.5 py-2 text-sm font-semibold rounded-xl transition-all text-left cursor-pointer ${
-                      isActive
-                        ? "text-[#6d001a] bg-[#6d001a]/8 font-bold"
-                        : "text-black hover:bg-black/[0.04]"
-                    }`}
-                  >
-                    {item.label}
-                  </AppLink>
-                );
-              })}
+            <nav className="flex flex-col space-y-1">
+              {/* About */}
+              <button
+                onClick={() => {
+                  onNavigate("about");
+                  closeMenu();
+                }}
+                className={`flex items-center min-h-[42px] px-3.5 py-2 text-sm font-semibold rounded-xl transition-all text-left cursor-pointer ${
+                  currentPage === "about"
+                    ? "text-[#6d001a] bg-[#6d001a]/8 font-bold"
+                    : "text-black hover:bg-black/[0.04]"
+                }`}
+              >
+                About
+              </button>
+
+              {/* What We Do */}
+              <button
+                onClick={() => {
+                  onNavigate("solutions");
+                  closeMenu();
+                }}
+                className={`flex items-center min-h-[42px] px-3.5 py-2 text-sm font-semibold rounded-xl transition-all text-left cursor-pointer ${
+                  currentPage === "solutions"
+                    ? "text-[#6d001a] bg-[#6d001a]/8 font-bold"
+                    : "text-black hover:bg-black/[0.04]"
+                }`}
+              >
+                What We Do
+              </button>
+
+              {/* Work */}
+              <button
+                onClick={() => {
+                  onNavigate("projects");
+                  closeMenu();
+                }}
+                className={`flex items-center min-h-[42px] px-3.5 py-2 text-sm font-semibold rounded-xl transition-all text-left cursor-pointer ${
+                  currentPage === "projects"
+                    ? "text-[#6d001a] bg-[#6d001a]/8 font-bold"
+                    : "text-black hover:bg-black/[0.04]"
+                }`}
+              >
+                Work
+              </button>
+
+              {/* Partners */}
+              <button
+                onClick={() => {
+                  onNavigate("partners");
+                  closeMenu();
+                }}
+                className={`flex items-center min-h-[42px] px-3.5 py-2 text-sm font-semibold rounded-xl transition-all text-left cursor-pointer ${
+                  currentPage === "partners"
+                    ? "text-[#6d001a] bg-[#6d001a]/8 font-bold"
+                    : "text-black hover:bg-black/[0.04]"
+                }`}
+              >
+                Partners
+              </button>
+
+              {/* Impact */}
+              <button
+                onClick={() => {
+                  onNavigate("impact");
+                  closeMenu();
+                }}
+                className={`flex items-center min-h-[42px] px-3.5 py-2 text-sm font-semibold rounded-xl transition-all text-left cursor-pointer ${
+                  currentPage === "impact"
+                    ? "text-[#6d001a] bg-[#6d001a]/8 font-bold"
+                    : "text-black hover:bg-black/[0.04]"
+                }`}
+              >
+                Impact
+              </button>
+
+              {/* Our Team */}
+              <button
+                onClick={() => {
+                  onNavigate("team");
+                  closeMenu();
+                }}
+                className={`flex items-center min-h-[42px] px-3.5 py-2 text-sm font-semibold rounded-xl transition-all text-left cursor-pointer ${
+                  currentPage === "team"
+                    ? "text-[#6d001a] bg-[#6d001a]/8 font-bold"
+                    : "text-black hover:bg-black/[0.04]"
+                }`}
+              >
+                Our Team
+              </button>
+
+              {/* FAQ */}
+              <button
+                onClick={() => {
+                  onNavigate("faq");
+                  closeMenu();
+                }}
+                className={`flex items-center min-h-[42px] px-3.5 py-2 text-sm font-semibold rounded-xl transition-all text-left cursor-pointer ${
+                  currentPage === "faq"
+                    ? "text-[#6d001a] bg-[#6d001a]/8 font-bold"
+                    : "text-black hover:bg-black/[0.04]"
+                }`}
+              >
+                FAQ
+              </button>
             </nav>
 
             {/* Bottom Actions */}
@@ -131,9 +211,10 @@ export const MobileMenu = ({ currentPage, onNavigate }) => {
               <Button
                 variant={currentPage === "quote" ? "dark" : "secondary"}
                 className="min-h-[44px] w-full text-xs uppercase tracking-wider"
-                to="quote"
-                onNavigate={onNavigate}
-                onClick={closeMenu}
+                onClick={() => {
+                  onNavigate("quote");
+                  closeMenu();
+                }}
               >
                 Request Quote
               </Button>
@@ -141,11 +222,12 @@ export const MobileMenu = ({ currentPage, onNavigate }) => {
                 variant="primary"
                 className="min-h-[46px] w-full text-xs uppercase tracking-wider"
                 contentClassName="gap-2"
-                to={siteConfig.navigation.cta.page || "partners"}
-                onNavigate={onNavigate}
-                onClick={closeMenu}
+                onClick={() => {
+                  onNavigate(siteConfig.navigation.cta.page || "partners");
+                  closeMenu();
+                }}
               >
-                {siteConfig.navigation.cta.label}{" "}
+                Partner with us{" "}
                 <span
                   aria-hidden="true"
                   className="transition-transform duration-200 group-hover:translate-x-1"
@@ -158,7 +240,7 @@ export const MobileMenu = ({ currentPage, onNavigate }) => {
                 {siteConfig.contact.email ? (
                   <p className="font-semibold text-black">{siteConfig.contact.email}</p>
                 ) : null}
-                <p className="mt-0.5">Kisumu • Nairobi • Remote</p>
+                <p className="mt-0.5">Nairobi • Kisumu • Remote</p>
               </div>
             </div>
           </div>

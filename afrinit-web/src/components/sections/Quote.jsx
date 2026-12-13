@@ -315,15 +315,15 @@ export const Quote = ({ onNavigate }) => {
       {/* 1. Quote Hero Section (matches portfolio light editorial header) */}
       <section className="relative min-h-[38vh] w-full px-5 pt-16 pb-10 sm:px-8 lg:px-14 lg:pt-24 lg:pb-14">
         <div className="w-full">
-          <div className="mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#6d001a]">
+          <div className="viewport-animation mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#6d001a]">
             <span className="h-px w-9 bg-[#6d001a]" />
             Start a Project • Request Quotation
           </div>
-          <h1 className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl text-black max-w-5xl">
+          <h1 className="viewport-animation delay-100 font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl text-black max-w-5xl">
             Tell us what{" "}
             <span className="text-[#6d001a]">you need.</span>
           </h1>
-          <p className="mt-6 sm:mt-8 max-w-3xl text-lg sm:text-xl leading-relaxed text-[#454545]">
+          <p className="viewport-animation delay-200 mt-6 sm:mt-8 max-w-3xl text-lg sm:text-xl leading-relaxed text-[#454545]">
             Two quick steps, about a minute. You don't need to know the details
             yet, and there is no obligation.
           </p>
@@ -361,7 +361,7 @@ export const Quote = ({ onNavigate }) => {
                 We've got your request, {submittedQuote.name}.
               </h2>
               <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#454545] sm:text-base">
-                Thank you for sharing your project details with AZZMAR. Our team
+                Thank you for sharing your project details with Azzmar. Our team
                 will follow up promptly via{" "}
                 <span className="font-bold text-black">
                   {submittedQuote.contactMethod}
@@ -1034,7 +1034,7 @@ export const Quote = ({ onNavigate }) => {
                               className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#6d001a]"
                             />
                             <span className="text-xs leading-relaxed text-black">
-                              I agree to AZZMAR storing and processing my
+                              I agree to Azzmar storing and processing my
                               details to respond to this enquiry, as described
                               in the{" "}
                               <button
@@ -1232,7 +1232,7 @@ export const Quote = ({ onNavigate }) => {
               Privacy &amp; Enquiry Data
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-[#454545]">
-              AZZMAR uses the details you provide on this form solely to review
+              Azzmar uses the details you provide on this form solely to review
               your project scope, respond via your chosen contact method, and
               prepare a quotation or proposal. We do not sell your personal
               information or share it with third-party advertisers.

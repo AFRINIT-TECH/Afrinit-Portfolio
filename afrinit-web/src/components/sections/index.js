@@ -8,4 +8,3 @@ export * from "./Projects";
 export * from "./Faq";
 export * from "./Partners";
 export * from "./Quote";
-export * from "./ServiceDetail";

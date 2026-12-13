@@ -1,6 +1,11 @@
 import { siteConfig } from "@/content/site";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
-import { Button } from "@/components/ui/Button";
+
+const toSlug = (name) =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)+/g, "");
 
 export const About = ({ onNavigate }) => {
   const { title, description, points, pillars, process, image, mission, vision } = siteConfig.about;
@@ -10,38 +15,27 @@ export const About = ({ onNavigate }) => {
       {/* 1. About Hero Section */}
       <section className="relative min-h-[45vh] w-full px-5 pt-16 pb-12 sm:px-8 lg:px-14 lg:pt-24 lg:pb-16">
         <div className="w-full">
-          <div className="mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#6d001a]">
+          <div className="viewport-animation mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#6d001a]">
             <span className="h-px w-9 bg-[#6d001a]" />
-            About AZZMAR • Kisumu &amp; Nairobi, Kenya
+            About us
           </div>
-          <h1 className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl text-black max-w-5xl">
-            {title}: Five co-founders building dependable software in Kenya.
+          <h1 className="viewport-animation delay-100 font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl text-black max-w-5xl">
+            {title}: Five co-founders building dependable software.
           </h1>
-          <p className="mt-8 max-w-3xl text-lg sm:text-xl leading-relaxed text-[#454545]">
+          <p className="viewport-animation delay-200 mt-8 max-w-3xl text-lg sm:text-xl leading-relaxed text-[#454545]">
             {description}
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button variant="primary" size="md" to="solutions" onNavigate={onNavigate}>
-              Explore Our Services →
-            </Button>
-            <Button variant="secondary" size="md" to="contact" onNavigate={onNavigate}>
-              Talk to Our Team
-            </Button>
-          </div>
         </div>
       </section>
 
-      {/* 2. Workspace / Team Image Slot */}
+      {/* 2. Workspace / Team Image Slot (16:9 ratio, public/about/workspace.jpg) */}
       <section className="relative w-full px-5 py-8 sm:px-8 lg:px-14">
         <div className="viewport-animation w-full">
           <div className="relative aspect-[16/9] w-full overflow-hidden rounded-3xl border border-black/10 bg-black shadow-xl">
             {image?.src ? (
               <img
                 src={image.src}
-                alt={image.alt || "AZZMAR engineering workspace in Kisumu and Nairobi, Kenya"}
-                width={1600}
-                height={900}
-                decoding="async"
+                alt={image.alt || "Our workspace in Nairobi or Kisumu"}
                 className="h-full w-full object-cover"
                 loading="lazy"
               />
@@ -59,7 +53,6 @@ export const About = ({ onNavigate }) => {
 
       {/* 3. Three Core Strengths */}
       <section className="relative w-full px-5 py-20 sm:px-8 lg:px-14">
-        <h2 className="sr-only">Why Organizations Choose AZZMAR</h2>
         <div className="w-full grid gap-8 md:grid-cols-3">
           {points.map((pt, idx) => (
             <div
@@ -173,9 +166,9 @@ export const About = ({ onNavigate }) => {
                 <span className="h-2 w-2 rounded-full bg-[#6d001a]" />
                 {mission.title}
               </div>
-              <h2 className="font-display mt-4 text-2xl sm:text-3xl font-extrabold text-white">
+              <h3 className="font-display mt-4 text-2xl sm:text-3xl font-extrabold text-white">
                 {mission.heading}
-              </h2>
+              </h3>
               <p className="mt-4 text-sm leading-relaxed text-white/70">
                 {mission.description}
               </p>
@@ -185,9 +178,9 @@ export const About = ({ onNavigate }) => {
                 <span className="h-2 w-2 rounded-full bg-[#6d001a]" />
                 {vision.title}
               </div>
-              <h2 className="font-display mt-4 text-2xl sm:text-3xl font-extrabold text-white">
+              <h3 className="font-display mt-4 text-2xl sm:text-3xl font-extrabold text-white">
                 {vision.heading}
-              </h2>
+              </h3>
               <p className="mt-4 text-sm leading-relaxed text-white/70">
                 {vision.description}
               </p>

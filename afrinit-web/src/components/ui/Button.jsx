@@ -1,5 +1,3 @@
-import { toHref } from "./AppLink";
-
 const VARIANT_CLASSES = {
   primary:
     "border border-[#6d001a] bg-[#6d001a] text-white shadow-[0_1px_2px_rgba(0,0,0,0.08),0_8px_18px_-10px_rgba(109,0,26,0.65)] hover:border-[#4d0012] hover:bg-[#4d0012] hover:shadow-[0_2px_4px_rgba(0,0,0,0.12),0_10px_22px_-10px_rgba(77,0,18,0.75)]",
@@ -27,20 +25,18 @@ export function Button({
   className = "",
   contentClassName = "gap-2.5",
   type = "button",
-  href,
-  to,
-  navParams = null,
-  onNavigate,
-  onClick,
   ...props
 }) {
   const variantClass = VARIANT_CLASSES[variant] ?? VARIANT_CLASSES.primary;
   const sizeClass = SIZE_CLASSES[size] ?? SIZE_CLASSES.md;
   const hasSheen = variant === "primary" || variant === "dark" || variant === "onDark";
-  const resolvedHref = href || (to ? toHref(to) : undefined);
 
-  const innerContent = (
-    <>
+  return (
+    <button
+      type={type}
+      className={`${BASE_CLASSES} ${variantClass} ${sizeClass} ${className}`.trim()}
+      {...props}
+    >
       {hasSheen && (
         <span
           aria-hidden="true"
@@ -52,48 +48,6 @@ export function Button({
       >
         {children}
       </span>
-    </>
-  );
-
-  if (resolvedHref) {
-    const handleAnchorClick = (event) => {
-      if (onClick) onClick(event);
-      if (
-        event.defaultPrevented ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.shiftKey ||
-        event.altKey ||
-        event.button !== 0
-      ) {
-        return;
-      }
-      if (onNavigate && to) {
-        event.preventDefault();
-        onNavigate(to, navParams);
-      }
-    };
-
-    return (
-      <a
-        href={resolvedHref}
-        onClick={handleAnchorClick}
-        className={`${BASE_CLASSES} ${variantClass} ${sizeClass} ${className}`.trim()}
-        {...props}
-      >
-        {innerContent}
-      </a>
-    );
-  }
-
-  return (
-    <button
-      type={type}
-      onClick={onClick}
-      className={`${BASE_CLASSES} ${variantClass} ${sizeClass} ${className}`.trim()}
-      {...props}
-    >
-      {innerContent}
     </button>
   );
 }
