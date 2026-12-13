@@ -915,6 +915,7 @@ export const siteConfig = {
     ],
     socialLinks: [
       { label: "GitHub", href: "https://github.com/AFRINIT-TECH" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/company/afrinit/" },
     ],
     copyright: "© 2026 AZZMAR. All rights reserved.",
   },
