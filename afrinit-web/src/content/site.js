@@ -551,7 +551,7 @@ export const siteConfig = {
         links: {
           github: "https://github.com/AFRINIT-TECH",
           linkedin: "",
-          email: "contact@afrinit.com",
+          email: "afrinit.tech@gmail.com",
         },
       },
       {
@@ -565,7 +565,7 @@ export const siteConfig = {
         links: {
           github: "https://github.com/AFRINIT-TECH",
           linkedin: "",
-          email: "contact@afrinit.com",
+          email: "afrinit.tech@gmail.com",
         },
       },
       {
@@ -580,7 +580,7 @@ export const siteConfig = {
         links: {
           github: "https://github.com/AFRINIT-TECH",
           linkedin: "",
-          email: "contact@afrinit.com",
+          email: "afrinit.tech@gmail.com",
         },
       },
       {
@@ -594,7 +594,7 @@ export const siteConfig = {
         links: {
           github: "https://github.com/AFRINIT-TECH",
           linkedin: "",
-          email: "contact@afrinit.com",
+          email: "afrinit.tech@gmail.com",
         },
       },
       {
@@ -608,7 +608,7 @@ export const siteConfig = {
         links: {
           github: "https://github.com/AFRINIT-TECH",
           linkedin: "",
-          email: "contact@afrinit.com",
+          email: "afrinit.tech@gmail.com",
         },
       },
     ],
@@ -812,8 +812,8 @@ export const siteConfig = {
     title: "Get in touch",
     description:
       "Have a software project, operational challenge, or idea you'd like to discuss? Reach out and we will get back to you promptly.",
-    email: "contact@afrinit.com",
-    emailLabel: "contact@afrinit.com",
+    email: "afrinit.tech@gmail.com",
+    emailLabel: "afrinit.tech@gmail.com",
     responseTime: "We reply promptly on business days",
     formFields: [
       { name: "name", label: "Your name", type: "text", placeholder: "e.g. Jane Doe" },
@@ -867,7 +867,7 @@ export const siteConfig = {
   footer: {
     brand: "azzmar",
     tagline: "Software engineered by five co-founders in Kenya.",
-    email: "contact@afrinit.com",
+    email: "afrinit.tech@gmail.com",
     quickLinks: [
       { label: "About Azzmar", page: "about" },
       { label: "What We Do", page: "solutions" },
