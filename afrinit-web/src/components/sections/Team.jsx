@@ -1,13 +1,6 @@
 import { siteConfig } from "@/content/site";
-import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { FounderCarousel } from "@/components/ui/FounderCarousel";
-
-// Helper to generate a slug from a name
-const toSlug = (name) =>
-  name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)+/g, "");
+import { Button } from "@/components/ui/Button";
 
 export const Team = ({ onNavigate }) => {
   const { title, description, members, values } = siteConfig.team;
@@ -17,21 +10,30 @@ export const Team = ({ onNavigate }) => {
       {/* 1. Header */}
       <section className="relative min-h-[40vh] w-full px-5 pt-16 pb-12 sm:px-8 lg:px-14 lg:pt-24 lg:pb-16">
         <div className="w-full">
-          <div className="viewport-animation mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#6d001a]">
+          <div className="mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#6d001a]">
             <span className="h-px w-9 bg-[#6d001a]" />
-            Our Team • Co-Founders
+            Our Team • AZZMAR Co-Founders
           </div>
-          <h1 className="viewport-animation delay-100 font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl text-black max-w-4xl">
-            {title}
+          <h1 className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl text-black max-w-4xl">
+            {title}: Software developers in Kisumu &amp; Nairobi
           </h1>
-          <p className="viewport-animation delay-200 mt-6 max-w-3xl text-lg sm:text-xl leading-relaxed text-[#454545]">
+          <p className="mt-6 max-w-3xl text-lg sm:text-xl leading-relaxed text-[#454545]">
             {description}
           </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button variant="primary" size="md" to="contact" onNavigate={onNavigate}>
+              Talk to Our Team →
+            </Button>
+            <Button variant="secondary" size="md" to="quote" onNavigate={onNavigate}>
+              Request a Quote
+            </Button>
+          </div>
         </div>
       </section>
 
       {/* 2. Co-Founders One Card Carousel */}
       <section className="relative w-full px-5 py-8 sm:px-8 lg:px-14">
+        <h2 className="sr-only">Meet the Five Co-Founders of AZZMAR</h2>
         <div className="w-full">
           <FounderCarousel members={members} onNavigate={onNavigate} isPreview={false} />
         </div>
