@@ -167,6 +167,10 @@ func TestSEORoutesRobotsSitemapRedirectsAndHeaders(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(assetsDir, "app.js"), []byte("console.log('azzmar');"), 0o644); err != nil {
 		t.Fatalf("write app.js failed: %v", err)
 	}
+	const googleVerifyBody = "google-site-verification: google1db3574b1fbcfe5e.html"
+	if err := os.WriteFile(filepath.Join(dir, "google1db3574b1fbcfe5e.html"), []byte(googleVerifyBody), 0o644); err != nil {
+		t.Fatalf("write google verification file failed: %v", err)
+	}
 
 	app := newApp(&config.Config{
 		StaticDir:              dir,
@@ -175,6 +179,21 @@ func TestSEORoutesRobotsSitemapRedirectsAndHeaders(t *testing.T) {
 		SessionCookieSameSite:  "Lax",
 		GoogleSiteVerification: "verify-token-123",
 	}, nil)
+
+	t.Run("GET /google1db3574b1fbcfe5e.html serves exact verification file instead of index.html", func(t *testing.T) {
+		resp, err := app.Test(httptest.NewRequest(http.MethodGet, "/google1db3574b1fbcfe5e.html", nil))
+		if err != nil {
+			t.Fatalf("GET /google1db3574b1fbcfe5e.html failed: %v", err)
+		}
+		defer resp.Body.Close()
+		body, _ := io.ReadAll(resp.Body)
+		if resp.StatusCode != http.StatusOK {
+			t.Fatalf("expected 200, got %d", resp.StatusCode)
+		}
+		if string(body) != googleVerifyBody {
+			t.Fatalf("expected %q, got %q", googleVerifyBody, string(body))
+		}
+	})
 
 	t.Run("GET /robots.txt returns 200 text/plain with HTTPS sitemap", func(t *testing.T) {
 		resp, err := app.Test(httptest.NewRequest(http.MethodGet, "/robots.txt", nil))
